@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>函數實驗室</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning for Form 4 students, in class on the big screen or at home
+   IDEA a maths exercise book on graph paper, marked with a blue pen for x and a red pen for y
+   PICTURE the live graph: domain inked blue on the x-ruler, codomain (pale) and range (solid) red on the y-ruler
+   COLOUR white paper, near-black ink, ballpoint blue for domain, red for range, highlighter yellow for reasons
+   TYPE Noto Sans TC 900/700/400 + STIX Two Text italic for mathematics
+   LAYOUT laptop: summary bar, controls left, sticky graph right, three reason cards beneath; phone: graph, controls, reasons */
+:root{color-scheme:light;--bg:#ffffff;--ink:#161a22;--mute:#566072;--line:#d3dae6;--grid:#edf1f7;--panel:#f3f8ff;--blue:#2160e8;--red:#cf1f3b;--hl:#ffe65c;--top:#1b54d4;--ok:#0d7a44;--codc:color-mix(in srgb,var(--red) 26%,var(--bg));--domc:color-mix(in srgb,var(--blue) 8%,var(--bg));--sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;--math:"STIX Two Text","Cambria Math","Times New Roman",serif}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin-left:auto;margin-right:auto}
+.alt{background:var(--panel)}
+h1,h2{font-weight:900;line-height:1.08;letter-spacing:-.01em;margin:0 0 .45em;text-wrap:balance}
+h1{font-size:clamp(34px,5.2vw,52px)}
+h2{font-size:clamp(28px,3.6vw,40px)}
+h3{font-size:17px;margin:0 0 .5em}
+i{font-family:var(--math);font-style:italic;font-size:1.08em}
+mark{background:var(--hl);color:inherit;padding:0 .15em;border-radius:3px}
+p{max-width:70ch}
+.top{background:linear-gradient(180deg,#dcebff 0%,#f3f8ff 100%);color:var(--ink)}
+.top h1{color:#1746b5}
+.lead{font-size:18px;max-width:60ch;margin:0 0 20px}
+.nav{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.nav a{flex:none;color:var(--blue);background:#fff;text-decoration:none;border:1.5px solid #bcd2fb;border-radius:999px;padding:8px 16px;min-height:44px;display:inline-flex;align-items:center;font-weight:700;font-size:15px}
+.nav a:hover,.nav a:focus-visible{background:var(--blue);color:#fff;border-color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button{font:inherit;color:inherit}
+.sum{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline;padding:10px 0 14px;margin-bottom:18px;border-bottom:1.5px solid var(--line);font:20px/1.4 var(--math)}
+.sum b{font:700 13px var(--sans);margin-right:7px}
+.sum .f{font-size:24px}
+@media(max-width:600px){.sum{position:sticky;top:0;z-index:5;background:var(--bg);font-size:16px;gap:2px 14px;padding:8px 0}.sum .f{font-size:19px;flex-basis:100%}}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:28px;align-items:start}
+.graph{position:sticky;top:12px}
+@media(max-width:900px){.lab{grid-template-columns:minmax(0,1fr)}.graph{position:static}}
+.fig{position:relative;min-height:340px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#fig{height:clamp(360px,60vh,560px);touch-action:pan-y;cursor:crosshair}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.tk{font:13px var(--math);fill:var(--mute)}
+.lb{font:700 13px var(--sans);fill:var(--ink)}
+.lm{font:16px var(--math);fill:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--mute);margin:10px 0 2px}
+.k{display:inline-block;width:22px;height:8px;border-radius:4px;margin-right:6px;vertical-align:middle}
+.kd{background:var(--blue)}.kc{background:var(--codc)}.kr{background:var(--red)}
+.trace{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 14px;align-items:center;margin:4px 0}
+.trace label{font-weight:700;font-size:15px}
+.trace output{grid-column:1/-1;font:18px var(--math)}
+.trace output span{font:15px var(--sans)}
+.vbtn{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.btn,.vbtn button,.pre button,.tabs button,.seg button{min-height:44px;padding:8px 14px;border:1.5px solid var(--line);background:var(--bg);border-radius:10px;cursor:pointer;font-weight:700;font-size:15px}
+.btn:hover,.vbtn button:hover,.pre button:hover,.tabs button:hover,.seg button:hover{border-color:var(--ink)}
+[aria-pressed=true]{background:var(--blue)!important;color:#fff!important;border-color:var(--blue)!important}
+.ctrl{display:grid;gap:14px}
+@media(max-width:900px) and (min-width:601px){.ctrl{grid-template-columns:repeat(2,minmax(0,1fr))}.ctrl .panel:first-child{grid-column:1/-1}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.panel h3+h3,.panel .gap{margin-top:14px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
+.fx{font:20px/1.3 var(--math);margin:2px 0 10px;color:var(--mute)}
+.cf{display:grid;grid-template-columns:1.6em minmax(0,1fr) 5.4em;gap:10px;align-items:center}
+.cf label{font:italic 600 21px var(--math)}
+input[type=number],select{font:16px var(--sans);min-height:44px;padding:6px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+input[type=number]{font-family:var(--math);font-size:17px}
+input:disabled,select:disabled{opacity:.4}
+.dr{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:8px;margin-bottom:8px}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px;flex-wrap:wrap;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--blue)}
+.chk small{color:var(--mute)}
+.hint{font-size:14px;color:var(--mute);margin:6px 0 0}
+.pre{display:flex;flex-wrap:wrap;gap:8px}
+.pre button{font-weight:600;font-size:14px;padding:8px 12px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;cursor:pointer;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--blue);margin-top:-9px;border:3px solid var(--bg);box-shadow:0 0 0 1.5px var(--blue)}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--line)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--blue);border:3px solid var(--bg)}
+.blue::-webkit-slider-thumb{background:var(--blue)!important;box-shadow:0 0 0 1.5px var(--blue)!important}
+.blue::-moz-range-thumb{background:var(--blue)}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
+@media(max-width:1000px){.why{grid-template-columns:minmax(0,1fr)}}
+.card{border:1px solid var(--line);border-radius:14px;padding:18px 18px 10px;background:var(--bg)}
+.cb{color:var(--blue)}.cc{color:color-mix(in srgb,var(--red) 62%,var(--mute))}.cr{color:var(--red)}
+.val{font:24px/1.3 var(--math);margin:0 0 12px;overflow-wrap:anywhere}
+.card ul{margin:0;padding-left:1.1em}
+.card li{margin:0 0 .55em}
+.card li.sub{list-style:"– ";margin-left:.5em}
+.tip{font-size:14px;color:var(--mute);border-top:1px dashed var(--line);padding-top:10px;margin:10px 0 0}
+.verdict{margin:16px auto 0;padding:14px 18px;border-radius:12px;font-weight:600;max-width:1240px}
+.verdict.ok{background:color-mix(in srgb,var(--ok) 11%,var(--bg));border:1.5px solid color-mix(in srgb,var(--ok) 50%,var(--bg))}
+.verdict.bad{background:color-mix(in srgb,var(--red) 9%,var(--bg));border:1.5px solid var(--red)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;align-items:center}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.pts{padding-left:1.1em;margin:0}
+.pts li{margin-bottom:.5em}
+.mach{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px}
+.slot{display:grid;gap:4px;text-align:center;font-size:14px;color:var(--mute);justify-items:center}
+.slot input{width:6em;text-align:center;font-size:22px;border-color:var(--blue)}
+.slot b{font:600 24px var(--math);color:var(--red);min-height:44px;display:grid;place-items:center;border:1.5px solid var(--red);border-radius:10px;min-width:4em;padding:0 10px;background:var(--bg)}
+.box{background:var(--blue);color:#fff;border-radius:16px;padding:16px 22px;display:grid;justify-items:center;gap:2px;box-shadow:inset 0 -7px 0 color-mix(in srgb,var(--bg) 22%,transparent)}
+.slot .box b{font:italic 600 34px/1 var(--math);color:#fff;border:0;min-height:0;min-width:0;padding:0;background:none;display:block}
+.box span{font-size:15px;font-weight:700}
+.arr{font-size:26px;color:var(--mute)}
+.calc{text-align:center;font:19px var(--math);margin:12px auto 0}
+.sub2{margin-top:36px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
+.tabs button{font-weight:600}
+#adw{min-height:260px}
+.badge{display:inline-block;font-weight:900;padding:3px 12px;border-radius:999px;font-size:15px}
+.badge.ok{color:var(--ok);border:1.5px solid var(--ok)}
+.badge.bad{color:var(--red);border:1.5px solid var(--red)}
+.sets{font:18px/1.8 var(--math)}
+.sets b{font:700 15px var(--sans);margin-right:4px}
+.vt{align-items:start}
+.vf{min-height:300px;aspect-ratio:1/1;max-height:520px;touch-action:pan-y;cursor:ew-resize}
+.res{font-size:17px;min-height:3.2em}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+@media(max-width:900px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.gal{grid-template-columns:minmax(0,1fr)}}
+.gc{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
+.gc .fig{min-height:170px;height:170px;border-bottom:1px solid var(--line)}
+.gc .in{padding:14px 16px 12px}
+.gc h3{margin:0}
+.gc h3 span{font-weight:400;color:var(--mute);font-size:15px}
+.fe{font:21px var(--math);margin:2px 0 8px}
+.gc dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;margin:0 0 8px;font-size:15px}
+.gc dt{font-weight:700}
+.gc dd{margin:0;font-family:var(--math);font-size:17px}
+.gc p{margin:0 0 6px;font-size:15px}
+.later{color:var(--mute)}
+.qh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px}
+.score{font-weight:900;font-size:22px;margin:0}
+.qz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+@media(max-width:800px){.qz{grid-template-columns:minmax(0,1fr)}}
+.q{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px}
+.q h3{color:var(--mute);font-size:15px}
+.q>p{font-size:17px;margin:0 0 12px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;min-height:44px;padding:9px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer;font-size:16px;display:flex;gap:12px;align-items:baseline}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt:disabled{cursor:default;color:var(--ink)}
+.opt .l{font-weight:900}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--bg))}
+.opt.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--bg))}
+.fb{margin-top:12px;font-size:15px}
+.fb .btn{margin-top:8px;display:block}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.top h1{font-size:clamp(38px,5.8vw,58px)}
+.top .lead b{background:#ffe65c;border-radius:4px;padding:0 .15em}
+.top .nav{margin-top:clamp(24px,3vw,40px)}
+.vend{background:var(--bg);color:var(--ink);border-radius:22px;padding:18px 20px 20px;max-width:440px;width:100%;justify-self:center;box-shadow:0 0 0 6px #cfe0ff}
+.vh{display:flex;justify-content:space-between;font-weight:900;font-size:18px;border-bottom:2px solid var(--line);padding-bottom:8px}
+.vh span:last-child{color:var(--red)}
+.cans{display:flex;flex-wrap:wrap;gap:6px;min-height:142px;align-content:center;justify-content:center;padding:12px 0;border-bottom:2px dashed var(--line)}
+.cans svg{width:34px;height:56px}
+.cans .e{color:var(--mute);font-size:15px}
+.vc{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;align-items:center;text-align:center;margin:14px 0 10px;font-size:18px}
+.vc button{width:56px;height:56px;border-radius:50%;border:2px solid var(--ink);background:var(--bg);color:var(--ink);font-size:28px;font-weight:900;cursor:pointer;line-height:1}
+.vc button:disabled{opacity:.3;cursor:default}
+.vc b{font:600 40px var(--math)}
+.vout{display:flex;justify-content:space-between;align-items:baseline;background:var(--panel);border-radius:12px;padding:8px 16px;font-weight:700}
+.vout b{font:600 44px var(--math);color:var(--red)}
+.vfm{margin:10px auto 0;text-align:center;color:var(--mute);font-size:15px}
+.life{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+@media(max-width:860px){.life{grid-template-columns:minmax(0,1fr)}}
+.lc{border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:4px}
+.lc h3{margin:0}
+.lc .lq{margin:0;color:var(--mute);font-size:15px}
+.lc .big{font:600 42px/1.15 var(--math);color:var(--red);margin:4px 0 8px}
+.meter{height:14px;border-radius:7px;background:var(--grid);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--red);border-radius:7px;transition:width .15s}
+.meter.bat i{background:var(--ok)}
+.meter.sky i{background:var(--blue)}
+@media (prefers-reduced-motion:reduce){.meter i{transition:none}}
+.rule{font-size:15px;color:var(--mute);margin:8px 0 0}
+.take{font-size:18px;margin-top:22px}
+.small{font-size:14px;color:var(--mute)}
+.uses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+@media(max-width:760px){.uses{grid-template-columns:minmax(0,1fr)}}
+.uc{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:18px}
+.uc p{margin-top:0}
+.mg{min-height:210px;height:210px}
+table.t{border-collapse:collapse;width:100%;font:17px var(--math)}
+.t th,.t td{border:1px solid var(--line);padding:6px 10px;text-align:center;white-space:nowrap}
+.t th{font:700 14px var(--sans);background:var(--panel)}
+.def{font-size:19px;font-weight:700;background:#f5f9ff;border:2px solid var(--blue);border-radius:14px;padding:14px 20px;max-width:none}
+.ck{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.ck li{display:grid;grid-template-columns:1.6em minmax(0,1fr)}
+.ck .y{color:var(--ok)}
+.ck .n{color:var(--red)}
+.an{align-items:start}
+.rep{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:14px}
+@media(max-width:860px){.rep{grid-template-columns:minmax(0,1fr)}}
+.rep>div{border:1px solid var(--line);border-radius:16px;padding:16px}
+.rg{min-height:240px;height:240px}
+.formula{font:600 34px var(--math);text-align:center;margin:22px auto}
+.pk{display:grid;gap:10px}
+.pk .row{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--bg)}
+.pk .row p{margin:0 0 8px;font-weight:700}
+.pk .ch{display:flex;flex-wrap:wrap;gap:8px}
+.pk .fb2{margin:8px 0 0;font-size:15px;font-weight:400}
+.pk .btn.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--bg))}
+.pk .btn.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--bg))}
+.d3{display:grid;gap:18px}
+.d3 h3{margin:0 0 4px;font-size:19px}
+.d3 p{margin:0}
+.why2{color:var(--mute);font-size:15px;margin-top:4px!important}
+#sdw{min-height:300px}
+.go{display:inline-flex;align-items:center;min-height:48px;padding:10px 20px;border-radius:12px;background:var(--blue);color:#fff;font-weight:900;text-decoration:none}
+.go:hover{filter:brightness(1.08)}
+.labh{margin-bottom:8px}
+#lab{border-top:1px solid var(--line)}
+[hidden]{display:none!important}
+.one{font-size:18px;color:var(--mute);margin:-4px 0 16px}
+.ex{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 16px 6px 8px;margin-top:14px;border:1.5px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);font-weight:700;font-size:15px;cursor:pointer}
+.ex b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;font-size:16px;line-height:1}
+.ex:hover{border-color:var(--ink)}
+.ex[aria-expanded=true] b{background:var(--red);color:#fff}
+.exb{margin-top:12px;padding:14px 18px;background:var(--panel);border-radius:14px;font-size:16px;max-width:none}
+.alt .exb{background:var(--bg);border:1px solid var(--line)}
+.alt .uc .exb,.alt .pk .exb{background:var(--panel);border:0}
+.exb p{margin:0 0 .6em;max-width:none}
+.exb p:last-child{margin-bottom:0}
+.banner{background:var(--hl);color:#161a22;border-radius:14px;padding:14px 20px;font-weight:900;font-size:clamp(17px,2vw,22px);text-align:center;margin:22px 0 0;max-width:none}
+.play{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:10px 22px;border:0;border-radius:999px;background:var(--blue);color:#fff;font-weight:900;font-size:17px;cursor:pointer;margin-top:6px}
+.play:hover{background:#1746b5}
+.vidw{margin-top:28px}
+.vidw video{display:block;width:100%;max-width:1100px;margin:0 auto;border-radius:16px;background:#000;aspect-ratio:16/9}
+.nav .all{flex:none;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px dashed var(--blue);background:transparent;color:var(--blue);font-weight:700;font-size:15px;cursor:pointer}
+.chips{display:grid;gap:8px}
+.chips span{display:flex;gap:12px;align-items:baseline;padding:10px 14px;background:var(--panel);border-radius:12px;font-size:16px}
+.chips b{color:var(--blue);flex:none}
+.formula.sm{font-size:30px;margin:16px auto 0}
+.t td.hot{color:var(--red);font-weight:700}
+.cen{text-align:center}
+.mid{display:flex;flex-direction:column}
+.mid .formula{margin:auto}
+.vv{display:grid;gap:12px;margin:8px 0 0}
+.vv div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 16px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.vv b{font-size:22px;grid-row:span 2}
+.vv span{font-size:17px}
+.vv small{color:var(--mute);font-size:14px}
+.dval{font:600 28px var(--math);margin:0}
+.d3>div{border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.d3 .ex{margin-top:8px}
+.gop{margin-top:22px}
+.vrow{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px}
+.vrow .verdict{margin:0;flex:1 1 300px}
+.vrow .ex{margin-top:0}
+.vdx{margin:14px 0 0;max-width:none}
+#x-lab .why{margin-top:14px}
+.gc .ex{margin-top:4px}
+.def{margin-top:28px}
+.foot{font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="can" viewBox="0 0 34 56"><rect x="3" y="6" width="28" height="46" rx="6" fill="var(--red)"/><rect x="3" y="21" width="28" height="13" fill="#fff" opacity=".85"/><ellipse cx="17" cy="7" rx="13" ry="4" fill="var(--mute)"/><rect x="7" y="10" width="4" height="38" rx="2" fill="#fff" opacity=".28"/></symbol></defs></svg>
+<header class="band top">
+ <div class="wrap hero">
+  <div>
+   <h1>點解要學函數？</h1>
+   <p class="lead">揀買幾多罐，總價就跟住定咗。呢種「<b>一樣嘢決定另一樣嘢</b>」嘅關係，就叫<b>函數</b>。</p>
+   <button class="play" id="play" aria-expanded="false" aria-controls="vidw"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5 3l12 7-12 7z" fill="currentColor"/></svg><span>睇動畫（3 分鐘）</span></button>
+  </div>
+  <div class="vend" role="group" aria-label="汽水機例子">
+   <div class="vh"><span>汽水機</span><span>每罐 $8</span></div>
+   <div class="cans" id="cans"></div>
+   <div class="vc"><button id="vm" aria-label="少買一罐">−</button><div><b id="vn">3</b> 罐</div><button id="vp" aria-label="多買一罐">+</button></div>
+   <div class="vout"><span>總價</span><b id="vt">$24</b></div>
+   <p class="vfm">總價 = 8 × 罐數</p>
+  </div>
+ </div>
+ <div class="wrap vidw" id="vidw" hidden><video id="vid" controls preload="metadata" playsinline src="intro.mp4"></video></div>
+ <nav class="wrap nav" aria-label="學習路線"><a href="#life">生活例子</a><a href="#use">有咩用</a><a href="#def">定義</a><a href="#var">自變量與應變量</a><a href="#dom">定義域、上域、值域</a><a href="#lab">實驗室</a><a href="#vlt">垂直線測試</a><a href="#more">其他函數</a><a href="#quiz">小測</a><button class="all" id="all" aria-pressed="false">展開全部解說</button></nav>
+</header>
+
+<section class="band" id="life">
+ <div class="wrap">
+  <h2>生活入面嘅函數</h2>
+  <p class="one">拉一拉：每次揀一個數，都只得一個結果。</p>
+  <div class="life">
+   <article class="lc">
+    <h3>打工賺人工</h3>
+    <p class="lq">時薪 $60 · 做咗 <b id="l1v"></b> 小時</p>
+    <input type="range" id="l1" min="0" max="8" step="0.5" value="4" aria-label="工作時數">
+    <div class="big" id="l1o"></div>
+    <div class="meter"><i id="l1m"></i></div>
+    <p class="rule">人工 = 60 × 工作時數</p>
+   </article>
+   <article class="lc">
+    <h3>手機充電</h3>
+    <p class="lq">由 20% 開始 · 充咗 <b id="l2v"></b> 分鐘</p>
+    <input type="range" id="l2" min="0" max="80" step="1" value="30" aria-label="充電時間">
+    <div class="big" id="l2o"></div>
+    <div class="meter bat"><i id="l2m"></i></div>
+    <p class="rule">電量 = 20 + 充電分鐘</p>
+   </article>
+   <article class="lc">
+    <h3>向上拋個波</h3>
+    <p class="lq">每秒 20 米向上拋 · 過咗 <b id="l3v"></b> 秒</p>
+    <input type="range" id="l3" min="0" max="4" step="0.1" value="1" aria-label="時間">
+    <div class="big" id="l3o"></div>
+    <div class="meter sky"><i id="l3m"></i></div>
+    <p class="rule">高度 = 20<i>t</i> − 5<i>t</i>²</p>
+   </article>
+  </div>
+  <p class="banner">揀一個數　→　跟一條規則計　→　得出剛好一個結果</p>
+  <button class="ex" data-ex="x-life" aria-expanded="false"><b>＋</b><span>解說</span></button>
+  <div class="exb" id="x-life" hidden><p>三個例子入面，你揀嘅數（工作時數、充電時間、拋咗幾耐）決定咗另一個數（人工、電量、高度）。每揀一個數，都只會得到一個結果，所以佢哋都係函數。</p><p class="small">例子數字為方便計算而設。拋波高度嘅式係物理科內容。</p></div>
+ </div>
+</section>
+
+<section class="band alt" id="use">
+ <div class="wrap">
+  <h2>學函數有咩用？</h2>
+  <div class="uses">
+   <article class="uc">
+    <h3>預測結果</h3>
+    <div class="scroll"><table class="t"><thead><tr><th>工作時數</th><th>2</th><th>4</th><th>6</th><th>7.5</th></tr></thead><tbody><tr><th>人工 ($)</th><td>120</td><td>240</td><td>360</td><td class="hot">450</td></tr></tbody></table></div>
+    <p class="formula sm">60 × 7.5 = 450</p>
+    <button class="ex" data-ex="x-u1" aria-expanded="false"><b>＋</b><span>解說</span></button>
+    <div class="exb" id="x-u1" hidden>知道規則，就唔使逐次試。做 7.5 小時有幾多人工？唔使真係做，一條式就計到。</div>
+   </article>
+   <article class="uc">
+    <h3>搵最大、最小</h3>
+    <div class="fig mg"><svg data-pl="ball" role="img" aria-label="拋波高度圖像"></svg></div>
+    <button class="ex" data-ex="x-u2" aria-expanded="false"><b>＋</b><span>解說</span></button>
+    <div class="exb" id="x-u2" hidden>個波最高去到幾高？幾時到最高點？畫成圖像一眼就睇到最高點 (2, 20)。之後學二次函數嘅極大值，就可以用代數方法準確計出嚟。</div>
+   </article>
+   <article class="uc">
+    <h3>用圖像睇變化</h3>
+    <div class="fig mg"><svg data-pl="bat" role="img" aria-label="手機電量圖像"></svg></div>
+    <button class="ex" data-ex="x-u3" aria-expanded="false"><b>＋</b><span>解說</span></button>
+    <div class="exb" id="x-u3" hidden>將函數畫成圖像，一眼就睇到係升定跌、快定慢。手機電量一路穩定上升；拋波就先升後跌。</div>
+   </article>
+   <article class="uc">
+    <h3>其他科都用到</h3>
+    <div class="chips"><span><b>物理</b>位移—時間圖像</span><span><b>物理</b>加熱時溫度—時間圖像</span><span><b>化學</b>產生氣體體積—時間圖像</span><span><b>日常</b>電費、月費、匯率換算</span></div>
+    <button class="ex" data-ex="x-u4" aria-expanded="false"><b>＋</b><span>解說</span></button>
+    <div class="exb" id="x-u4" hidden>物理、化學實驗都會將量度到嘅數據畫成函數圖像嚟分析，例如位移—時間圖像嘅斜率代表速度；加熱曲線平咗嗰段就係熔化緊。</div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="def">
+ <div class="wrap">
+  <h2>函數的組成與定義</h2>
+  <div class="mach">
+   <label class="slot"><span>自變量 <i>x</i></span><input type="number" id="mi" value="3" step="any"></label>
+   <span class="arr" aria-hidden="true">→</span>
+   <div class="slot"><span>規則 <i>f</i></span><div class="box"><b>f</b><span>乘 2，再加 1</span></div></div>
+   <span class="arr" aria-hidden="true">→</span>
+   <div class="slot"><span>函數值 <i>f</i>(<i>x</i>)</span><b id="mo"></b></div>
+  </div>
+  <p class="calc" id="mc"></p>
+  <div class="cen"><button class="ex" data-ex="x-parts" aria-expanded="false"><b>＋</b><span>解說</span></button></div>
+  <div class="exb" id="x-parts" hidden>
+   <p>一個函數有三部分：<b>自變量 <i>x</i></b>（你揀嘅數）、<b>規則 <i>f</i></b>（點樣計）、<b>函數值 <i>f</i>(<i>x</i>)</b>（計出嚟嘅結果）。</p>
+   <p>記法：<i>f</i>(<i>x</i>) = 2<i>x</i> + 1 讀做「f of x」。<i>f</i>(3) 就係 <i>x</i> = 3 時嘅函數值。汽水機可以寫成 <i>f</i>(<i>n</i>) = 8<i>n</i>，其中 <i>n</i> 係罐數。</p>
+  </div>
+
+  <p class="def">函數：對於每一個 <i>x</i> 值，都有<mark>剛好一個</mark>對應嘅函數值。</p>
+  <button class="ex" data-ex="x-def" aria-expanded="false"><b>＋</b><span>解說</span></button>
+  <div class="exb" id="x-def" hidden>
+   <p>用汽水機諗：每個掣就係一個 <i>x</i> 值，出嚟嘅飲品就係函數值。</p>
+   <ul class="ck">
+    <li><b class="y">✓</b>每個掣出一款飲品：係函數。</li>
+    <li><b class="y">✓</b>兩個掣出同一款飲品（多對一）：仍然係函數。</li>
+    <li><b class="n">✗</b>撳一個掣，有時出可樂、有時出橙汁（一對多）：唔係函數。</li>
+    <li><b class="n">✗</b>有個掣撳極都冇嘢出：唔係函數。</li>
+   </ul>
+   <p>判斷時問兩條問題：每個 <i>x</i> 都有結果嗎？每個 <i>x</i> 係咪只得一個結果？兩條都係「係」，就係函數。</p>
+  </div>
+
+  <h3 class="sub2">箭頭圖：邊個係函數？</h3>
+  <div class="tabs" id="adt"></div>
+  <div class="two"><div class="fig" id="adw"><svg id="ad" role="img" aria-label="箭頭圖"></svg></div><div id="adx"></div></div>
+
+  <h3 class="sub2">表達函數的三種方法</h3>
+  <div class="rep">
+   <div><h3>表列</h3><div class="scroll"><table class="t"><thead><tr><th>罐數 <i>n</i></th><th>總價 ($)</th></tr></thead><tbody><tr><td>1</td><td>8</td></tr><tr><td>2</td><td>16</td></tr><tr><td>3</td><td>24</td></tr><tr><td>4</td><td>32</td></tr><tr><td>5</td><td>40</td></tr></tbody></table></div></div>
+   <div class="mid"><h3>代數</h3><p class="formula"><i>f</i>(<i>n</i>) = 8<i>n</i></p></div>
+   <div><h3>圖像</h3><div class="fig rg"><svg data-pl="soda" role="img" aria-label="汽水總價圖像"></svg></div></div>
+  </div>
+  <button class="ex" data-ex="x-rep" aria-expanded="false"><b>＋</b><span>解說</span></button>
+  <div class="exb" id="x-rep" hidden>同一部汽水機，可以用表列、代數或者圖像表達，講緊都係同一件事。代數一條式就包晒所有情況，例如 <i>f</i>(4) = 8 × 4 = 32。圖像入面啲點冇連埋一條線，因為唔可以買 2.5 罐，呢點同後面講嘅定義域有關。</div>
+ </div>
+</section>
+
+<section class="band alt" id="var">
+ <div class="wrap two vt">
+  <div>
+   <h2>自變量與應變量</h2>
+   <div class="vv">
+    <div><b class="cb">自變量 <i>x</i></b><span>你揀嘅數 → 畫喺 <i>x</i> 軸</span><small>例：罐數</small></div>
+    <div><b class="cr">應變量 <i>y</i></b><span>跟住變嘅數 → 畫喺 <i>y</i> 軸</span><small>例：總價</small></div>
+   </div>
+   <button class="ex" data-ex="x-var" aria-expanded="false"><b>＋</b><span>解說</span></button>
+   <div class="exb" id="x-var" hidden>
+    <p><b class="cb">自變量（independent variable）</b>：由我哋自由揀嘅量，通常寫做 <i>x</i>，畫喺 <i>x</i> 軸（橫軸）。</p>
+    <p><b class="cr">應變量（dependent variable）</b>：跟住自變量改變嘅量，通常寫做 <i>y</i> = <i>f</i>(<i>x</i>)，畫喺 <i>y</i> 軸（縱軸）。</p>
+    <p>做物理、化學實驗都一樣：你控制嘅係自變量，你量度嘅係應變量。</p>
+   </div>
+  </div>
+  <div>
+   <h3>考考你：邊個係自變量？</h3>
+   <div class="pk" id="pk"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="dom">
+ <div class="wrap">
+  <h2>定義域、上域、值域</h2>
+  <p class="one">汽水機一次最多賣 5 罐。</p>
+  <div class="two vt">
+   <div class="fig" id="sdw"><svg id="sd" role="img" aria-label="汽水機箭頭圖"></svg></div>
+   <div class="d3">
+    <div><h3 class="cb">定義域（domain）</h3><p class="dval">{1, 2, 3, 4, 5}</p><button class="ex" data-ex="x-d1" aria-expanded="false"><b>＋</b><span>點解？</span></button><div class="exb" id="x-d1" hidden>定義域係自變量可以取嘅值。唔可以買半罐，亦唔可以多過 5 罐，所以罐數只可以係 1 至 5。</div></div>
+    <div><h3 class="cc">上域（co-domain）</h3><p class="dval">所有實數</p><button class="ex" data-ex="x-d2" aria-expanded="false"><b>＋</b><span>點解？</span></button><div class="exb" id="x-d2" hidden>上域係預先指定函數值所屬嘅範圍。總價一定係一個數，所以上域可以定為所有實數。</div></div>
+    <div><h3 class="cr">值域（range）</h3><p class="dval">{8, 16, 24, 32, 40}</p><button class="ex" data-ex="x-d3" aria-expanded="false"><b>＋</b><span>點解？</span></button><div class="exb" id="x-d3" hidden>值域係函數值實際取得嘅值。值域一定喺上域入面，但唔一定等於上域，例如 $12 就永遠唔會出現。</div></div>
+   </div>
+  </div>
+  <p class="banner">手機充電：0 ≤ <i>t</i> ≤ 80，定義域由現實情況決定</p>
+  <button class="ex" data-ex="x-d4" aria-expanded="false"><b>＋</b><span>解說</span></button>
+  <div class="exb" id="x-d4" hidden>電量由 20% 開始，每分鐘充 1%，最多去到 100%，所以最多充 80 分鐘，即係 0 ≤ <i>t</i> ≤ 80。值域就係 20 ≤ 電量 ≤ 100。</div>
+  <p class="gop"><a class="go" href="#lab">去實驗室自己試 →</a></p>
+ </div>
+</section>
+
+<section class="band" id="lab">
+ <div class="wrap labh"><h2>函數實驗室</h2><p class="one">改係數、定義域同上域，睇吓圖像同值域點樣變。</p></div>
+ <div class="sum wrap" id="sum" aria-live="polite"></div>
+ <div class="wrap lab">
+  <div class="graph">
+   <div class="fig" id="fig"><svg id="g" role="img" aria-label="函數的圖像"></svg></div>
+   <div class="legend"><span><i class="k kd"></i>定義域</span><span><i class="k kc"></i>上域</span><span><i class="k kr"></i>值域</span></div>
+   <div class="trace"><label for="tx">拉動自變量 <i>x</i></label><input type="range" class="blue" id="tx" min="-5" max="5" step="0.1"><output id="to" for="tx"></output></div>
+   <div class="vbtn"><button id="zin">放大</button><button id="zout">縮細</button><button id="zfit">重新置中</button></div>
+  </div>
+  <div class="ctrl">
+   <div class="panel">
+    <div class="seg" role="group" aria-label="函數類型"><button data-t="l">線性函數</button><button data-t="q">二次函數</button></div>
+    <div class="fx" id="fx"></div>
+    <div class="cf" id="row-a"><label for="r-a">a</label><input type="range" id="r-a" min="-5" max="5" step="0.1"><input type="number" id="n-a" step="any" aria-label="a"></div>
+    <div class="cf" id="row-b"><label for="r-b">b</label><input type="range" id="r-b" min="-40" max="40" step="0.5"><input type="number" id="n-b" step="any" aria-label="b"></div>
+    <div class="cf" id="row-c"><label for="r-c">c</label><input type="range" id="r-c" min="-40" max="40" step="0.5"><input type="number" id="n-c" step="any" aria-label="c"></div>
+    <p class="hint" id="hint"></p>
+   </div>
+   <div class="panel">
+    <h3 class="cb">定義域（domain）</h3>
+    <div class="dr"><select id="loT" aria-label="左邊界"><option value="none">左邊無限延伸</option><option value="ge">x ≥</option><option value="gt">x &gt;</option></select><input type="number" id="lo" step="any" aria-label="左邊界數值"></div>
+    <div class="dr"><select id="hiT" aria-label="右邊界"><option value="none">右邊無限延伸</option><option value="le">x ≤</option><option value="lt">x &lt;</option></select><input type="number" id="hi" step="any" aria-label="右邊界數值"></div>
+    <label class="chk"><input type="checkbox" id="int"><span><i>x</i> 只取整數</span><small id="intn"></small></label>
+    <h3 class="cc gap"><label for="cod">上域（co-domain）</label></h3>
+    <select id="cod"><option value="R">所有實數</option><option value="ge0">y ≥ 0</option><option value="gt0">y &gt; 0</option><option value="le0">y ≤ 0</option><option value="Z">所有整數</option></select>
+   </div>
+   <div class="panel">
+    <h3>例子</h3>
+    <div class="pre" id="pre"></div>
+   </div>
+  </div>
+ </div>
+ <div class="wrap vrow"><p class="verdict" id="vd"></p><button class="ex" data-ex="x-lab" aria-expanded="false"><b>＋</b><span>睇點解</span></button></div>
+ <div class="wrap" id="x-lab" hidden><p class="vdx" id="vdx"></p>
+ <div class="why">
+  <article class="card"><h3 class="cb">定義域（domain）</h3><div class="val" id="dv"></div><ul id="dw"></ul></article>
+  <article class="card"><h3 class="cc">上域（co-domain）</h3><div class="val" id="cv"></div><ul id="cw"></ul></article>
+  <article class="card"><h3 class="cr">值域（range）</h3><div class="val" id="rv"></div><ul id="rw"></ul><p class="tip">考試思路（圖解法）：先繪畫圖像草圖，再睇圖像最低同最高去到邊。二次函數記得睇埋頂點同定義域兩端。</p></article>
+ </div>
+ </div>
+</section>
+
+<section class="band alt" id="vlt">
+ <div class="wrap two vt">
+  <div>
+   <h2>垂直線測試</h2>
+   <p class="one">垂直線最多同圖像相交一次，就係函數。</p>
+   <div class="tabs" id="vtt"></div>
+   <div class="trace"><label for="vx">移動垂直線</label><input type="range" class="blue" id="vx" min="-5" max="5" step="0.1" value="1"></div>
+   <p class="res" id="vr"></p>
+   <button class="ex" data-ex="x-vlt" aria-expanded="false"><b>＋</b><span>解說</span></button>
+   <div class="exb" id="x-vlt" hidden>用一條垂直線（vertical line）由左掃到右。如果任何位置都最多同圖像相交一次，每個 <i>x</i> 就最多得一個 <i>y</i>，所以係函數。相交兩次，即係同一個 <i>x</i> 有兩個 <i>y</i>（一對多），唔係函數。</div>
+  </div>
+  <div class="fig vf" id="vw"><svg id="vs" role="img" aria-label="垂直線測試"></svg></div>
+ </div>
+</section>
+
+<section class="band" id="more">
+ <div class="wrap">
+  <h2>仲有好多其他函數</h2>
+  <p class="one">線性函數同二次函數只係其中兩個。</p>
+  <button class="ex" data-ex="x-more" aria-expanded="false"><b>＋</b><span>解說</span></button>
+  <div class="exb" id="x-more" hidden>下面呢啲函數之後會陸續學到。佢哋嘅定義域同值域唔一定係所有實數，原因都係同一個問題：邊啲 <i>x</i> 值計得到？計出嚟嘅函數值會落喺邊？</div>
+  <div class="gal" id="gal"></div>
+ </div>
+</section>
+
+<section class="band alt" id="quiz">
+ <div class="wrap">
+  <div class="qh"><h2>小測</h2><p class="score" id="sc"></p></div>
+  <p class="one">揀答案，即刻有解釋。</p>
+  <div class="qz" id="qz"></div>
+  <p><button class="btn" id="qr">重新做過</button></p>
+ </div>
+</section>
+
+<footer class="band foot"><div class="wrap">函數實驗室 · 中四「函數及其圖像」互動教材</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const I=v=>`<i>${v}</i>`,X=I('x'),Y=I('y'),FX=`${I('f')}(${X})`;
+const near=(p,q)=>Math.abs(p-q)<1e-9;
+const fmt=n=>{if(n===Infinity)return '∞';if(n===-Infinity)return '−∞';let r=Math.round(n*1000)/1000;if(Math.abs(r)<1e-9)r=0;return String(r).replace('-','−')};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let ALL=false;
+function setEx(b,open){const p=document.getElementById(b.dataset.ex);if(!p)return;p.hidden=!open;b.setAttribute('aria-expanded',open);b.querySelector('b').textContent=open?'－':'＋';const sp=b.querySelector('span');if(!sp.dataset.l)sp.dataset.l=sp.textContent;sp.textContent=open?'收起':sp.dataset.l}
+function syncAll(){document.querySelectorAll('.ex').forEach(b=>setEx(b,ALL))}
+document.addEventListener('click',e=>{const b=e.target.closest('.ex');if(b)setEx(b,b.getAttribute('aria-expanded')!=='true')});
+document.getElementById('all').addEventListener('click',()=>{ALL=!ALL;const b=document.getElementById('all');b.setAttribute('aria-pressed',ALL);b.textContent=ALL?'收起全部解說':'展開全部解說';syncAll()});
+document.getElementById('play').addEventListener('click',()=>{const w=document.getElementById('vidw'),v=document.getElementById('vid'),b=document.getElementById('play'),open=w.hidden;w.hidden=!open;b.setAttribute('aria-expanded',open);b.querySelector('span').textContent=open?'收起動畫':'睇動畫（3 分鐘）';if(open){try{v.play().catch(()=>{})}catch(e){}w.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})}else v.pause()});
+
+const S={t:'q',a:1,b:-4,c:3,loT:'none',lo:-2,hiT:'none',hi:3,int:false,cod:'R',note:'',tx:3,v:{x0:-3,x1:6,y0:-3,y1:12}};
+const F=x=>S.t==='q'?S.a*x*x+S.b*x+S.c:S.a*x+S.b;
+const isQ=()=>S.t==='q'&&!near(S.a,0);
+
+function poly(){
+ const T=S.t==='q'?[[S.a,2],[S.b,1],[S.c,0]]:[[S.a,1],[S.b,0]];
+ let s='';
+ for(const [k,p] of T){
+  if(near(k,0))continue;
+  const ab=Math.abs(k),co=(p>0&&near(ab,1))?'':fmt(ab),v=p===2?X+'²':p===1?X:'';
+  s+=s===''?(k<0?'−':'')+co+v:` ${k<0?'−':'+'} ${co}${v}`;
+ }
+ return s||'0';
+}
+function vform(a,h,k){
+ const ac=near(a,1)?'':near(a,-1)?'−':fmt(a);
+ const sq=near(h,0)?X+'²':`(${X} ${h>0?'−':'+'} ${fmt(Math.abs(h))})²`;
+ return ac+sq+(near(k,0)?'':` ${k>0?'+':'−'} ${fmt(Math.abs(k))}`);
+}
+
+function dom(){
+ const lo=S.loT==='none'?-Infinity:S.lo,hi=S.hiT==='none'?Infinity:S.hi;
+ const li=S.loT==='ge',hiI=S.hiT==='le';
+ let empty=lo>hi||(lo===hi&&!(li&&hiI));
+ const intOK=isFinite(lo)&&isFinite(hi),isInt=S.int&&intOK;
+ let ints=null;
+ if(isInt&&!empty){
+  let s=Math.ceil(lo);if(s===lo&&!li)s++;
+  let e=Math.floor(hi);if(e===hi&&!hiI)e--;
+  ints=[];for(let x=s;x<=e&&ints.length<401;x++)ints.push(x);
+  if(!ints.length)empty=true;
+ }
+ return {lo,hi,li,hiI,empty,intOK,isInt,ints};
+}
+function inDom(D,x){
+ if(D.empty)return false;
+ if(D.isInt)return near(x,Math.round(x))&&D.ints.includes(Math.round(x));
+ return (x>D.lo+1e-9||(D.li&&near(x,D.lo)))&&(x<D.hi-1e-9||(D.hiI&&near(x,D.hi)));
+}
+function range(D){
+ if(D.empty)return {empty:true};
+ if(D.isInt){const ys=[...new Set(D.ints.map(x=>+F(x).toFixed(9)))].sort((p,q)=>p-q);return {set:ys}}
+ if(D.lo===D.hi)return {set:[F(D.lo)],pt:true};
+ const q=isQ(),s=S.t==='q'?S.b:S.a;
+ if(!q&&near(s,0))return {set:[F(0)],cons:true};
+ const C=[];
+ if(isFinite(D.lo))C.push({x:D.lo,y:F(D.lo),inc:D.li,k:'L'});
+ if(isFinite(D.hi))C.push({x:D.hi,y:F(D.hi),inc:D.hiI,k:'R'});
+ let h,k;
+ if(q){h=-S.b/(2*S.a);k=F(h);if(h>D.lo+1e-9&&h<D.hi-1e-9)C.push({x:h,y:k,inc:true,k:'V'})}
+ const ev=dir=>q?(S.a>0?Infinity:-Infinity):(s*dir>0?Infinity:-Infinity);
+ if(!isFinite(D.lo))C.push({x:-Infinity,y:ev(-1),inc:false,k:'-'});
+ if(!isFinite(D.hi))C.push({x:Infinity,y:ev(1),inc:false,k:'+'});
+ const ys=C.map(c=>c.y),mn=Math.min(...ys),mx=Math.max(...ys);
+ const att=v=>isFinite(v)&&C.some(c=>c.inc&&near(c.y,v));
+ return {mn,mx,mnI:att(mn),mxI:att(mx),C,q,h,k,s};
+}
+function inRange(R,y){
+ if(R.empty)return false;
+ if(R.set)return R.set.some(v=>near(v,y));
+ return (y>R.mn+1e-9||(R.mnI&&near(y,R.mn)))&&(y<R.mx-1e-9||(R.mxI&&near(y,R.mx)));
+}
+const COD={R:{t:'所有實數',f:()=>true},ge0:{t:`${Y} ≥ 0`,f:y=>y>=-1e-9},gt0:{t:`${Y} > 0`,f:y=>y>1e-9},le0:{t:`${Y} ≤ 0`,f:y=>y<=1e-9},Z:{t:'所有整數',f:y=>near(y,Math.round(y))}};
+function valid(R){
+ const k=S.cod;if(k==='R'||R.empty)return true;
+ if(R.set)return R.set.every(COD[k].f);
+ if(k==='Z')return false;
+ if(k==='ge0')return R.mn>=-1e-9;
+ if(k==='gt0')return R.mn>1e-9||(near(R.mn,0)&&!R.mnI);
+ return R.mx<=1e-9;
+}
+function badX(D){
+ const c=COD[S.cod].f;let xs;
+ if(D.isInt)xs=D.ints.slice();
+ else{
+  xs=[];for(let n=0;n<=60;n++)xs.push(n,-n);
+  for(const st of [.5,.25,.1])for(let n=-200;n<=200;n++)xs.push(+(n*st).toFixed(2));
+  if(isFinite(D.lo))xs.push(D.lo);if(isFinite(D.hi))xs.push(D.hi);
+  for(let e=2;e<=8;e++)xs.push(10**e,-(10**e));
+  xs=xs.filter(x=>inDom(D,x));
+ }
+ return xs.find(x=>!c(F(x)));
+}
+function spare(R){
+ const c=COD[S.cod].f,ys=[];
+ for(let n=0;n<=60;n++)ys.push(n,-n);
+ for(let n=-120;n<=120;n++)ys.push(n/2);
+ if(!R.set){if(isFinite(R.mn))ys.push(R.mn-1);if(isFinite(R.mx))ys.push(R.mx+1)}
+ ys.push(1000,-1000);
+ return ys.find(y=>c(y)&&!inRange(R,y));
+}
+function ineq(mn,mnI,mx,mxI,v){
+ if(mn===-Infinity&&mx===Infinity)return '所有實數';
+ if(mn===-Infinity)return `${v} ${mxI?'≤':'<'} ${fmt(mx)}`;
+ if(mx===Infinity)return `${v} ${mnI?'≥':'>'} ${fmt(mn)}`;
+ return `${fmt(mn)} ${mnI?'≤':'<'} ${v} ${mxI?'≤':'<'} ${fmt(mx)}`;
+}
+const setTxt=a=>a.length>8?`{${a.slice(0,4).map(fmt).join(', ')}, …, ${fmt(a[a.length-1])}}`:`{${a.map(fmt).join(', ')}}`;
+const domTxt=D=>D.empty?'冇任何數':D.isInt?`${X} = ${D.ints.length>8?`${fmt(D.ints[0])}, ${fmt(D.ints[1])}, …, ${fmt(D.ints[D.ints.length-1])}`:D.ints.map(fmt).join(', ')}`:ineq(D.lo,D.li,D.hi,D.hiI,X);
+const rangeTxt=R=>R.empty?'冇任何數':R.set?setTxt(R.set):ineq(R.mn,R.mnI,R.mx,R.mxI,Y);
+const fA=x=>`${I('f')}(${fmt(x)})`;
+
+function domWhy(D){
+ if(D.empty)return ['左邊界要細過右邊界。而家定義域入面一個數都冇，所以畫唔到任何嘢。'];
+ const L=[];
+ if(!isFinite(D.lo)&&!isFinite(D.hi)){
+  L.push(`線性函數同二次函數只用到加、減、乘，任何實數代入都計到，冇「計唔到」嘅 ${X}。`);
+  L.push(`所以冇特別限制嘅話，定義域就係<mark>所有實數</mark>，圖像向左右無限延伸。`);
+ }else{
+  L.push(S.note||`呢度限制咗 ${X} 嘅範圍。圖像只計定義域入面嗰段（藍色區域）；灰色虛線係條式「本來」嘅樣，但唔計。`);
+  L.push(`用 ≤ 或 ≥：包括端點（實心點 ●）；用 < 或 >：唔包括（空心點 ○）。`);
+ }
+ if(D.isInt)L.push(`剔咗「只取整數」：定義域入面得 ${D.ints.length} 個數，所以圖像係一粒粒點，唔係一條線。`);
+ return L;
+}
+function codWhy(){
+ const L=[`上域係預先指定函數值所屬嘅範圍。值域一定要喺上域入面，但唔使用晒上域嘅每個值。`];
+ L.push(S.cod==='R'?`呢度用所有實數：任何函數值都實喺入面，所以永遠冇問題。中學數學通常都係咁設定。`:`呢度揀咗 ${COD[S.cod].t}：要逐個函數值檢查，睇吓係咪全部符合。`);
+ return L;
+}
+function candLine(c){
+ if(c.k==='L')return `左端 ${X} = ${fmt(c.x)}：${fA(c.x)} = ${fmt(c.y)}（${c.inc?'≥，包括':'>，唔包括'}）`;
+ if(c.k==='R')return `右端 ${X} = ${fmt(c.x)}：${fA(c.x)} = ${fmt(c.y)}（${c.inc?'≤，包括':'<，唔包括'}）`;
+ const side=c.k==='-'?`向左無限延伸：${X} → −∞`:`向右無限延伸：${X} → +∞`;
+ return `${side} 時，${FX} → ${c.y>0?'+∞（正無窮大）':'−∞（負無窮大）'}`;
+}
+function rangeWhy(D,R){
+ if(D.empty)return ['定義域冇數，所以亦冇函數值。'];
+ const L=[];
+ if(S.t==='q'&&near(S.a,0))L.push(`<b>留意：</b>${I('a')} = 0，${X}² 項消失咗，呢個其實已經變成線性函數。`);
+ if(D.isInt){
+  const sh=D.ints.length<=7?D.ints:D.ints.slice(0,3);
+  L.push(`${X} 只可以係定義域入面嗰 ${D.ints.length} 個整數，逐個代入：${sh.map(x=>`${fA(x)} = ${fmt(F(x))}`).join('，')}${D.ints.length>7?'，…':''}。`);
+  L.push(`將所有函數值收埋一齊，重複嘅只寫一次：值域 = <mark>${setTxt(R.set)}</mark>。`);
+  return L;
+ }
+ if(R.pt){L.push(`定義域得 ${X} = ${fmt(D.lo)} 一個數，所以函數值都得一個：${fA(D.lo)} = ${fmt(R.set[0])}。`);return L}
+ if(R.cons){L.push(`${FX} 永遠等於 ${fmt(R.set[0])}，叫常值函數（constant function）。無論 ${X} 係咩，函數值都係 ${fmt(R.set[0])}，圖像係一條水平線。`);L.push(`所以值域只得一個值：<mark>${setTxt(R.set)}</mark>。`);return L}
+ const C=R.C.filter(c=>c.k!=='V');
+ if(!R.q){
+  L.push(R.s>0?`斜率係 ${fmt(R.s)}（> 0），係遞增函數：${X} 遞增，${FX} 隨之遞增。`:`斜率係 ${fmt(R.s)}（< 0），係遞減函數：${X} 遞增，${FX} 隨之遞減。`);
+  if(!isFinite(D.lo)&&!isFinite(D.hi)){L.push(`${X} 可以係任何實數，直線向上、向下都無限延伸。任何 ${Y} 值都搵到一個 ${X} 令 ${FX} = ${Y}，例如解 ${FX} = 10 得 ${X} = ${fmt((10-(S.t==='q'?S.c:S.b))/R.s)}。`);L.push(`⇒ 值域：<mark>所有實數</mark>`);return L}
+  L.push('所以最小值同最大值一定喺定義域嘅兩端：');
+ }else{
+  L.push(`配方法（completing the square）：${FX} = ${vform(S.a,R.h,R.k)}，頂點係 (${fmt(R.h)}, ${fmt(R.k)})。`);
+  L.push(S.a>0?`平方數 ≥ 0，而 ${X}² 項係數 ${I('a')} > 0，所以圖像開口向上，頂點係最低點，${FX} 有<b>極小值</b> ${fmt(R.k)}。`:`平方數 ≥ 0，而 ${X}² 項係數 ${I('a')} < 0，所以圖像開口向下，頂點係最高點，${FX} 有<b>極大值</b> ${fmt(R.k)}。`);
+  if(!isFinite(D.lo)&&!isFinite(D.hi)){
+   L.push(S.a>0?`${X} 可以係任何實數，所以 ${FX} 最小係 ${fmt(R.k)}（當 ${X} = ${fmt(R.h)}），向上就冇上限。`:`${X} 可以係任何實數，所以 ${FX} 最大係 ${fmt(R.k)}（當 ${X} = ${fmt(R.h)}），向下就冇下限。`);
+   L.push(`⇒ 值域：<mark>${rangeTxt(R)}</mark>`);
+   return L;
+  }
+  L.push('定義域有限制，要比較幾個「候選」：');
+  L.push(R.C.some(c=>c.k==='V')?`<span class="cand">頂點 ${X} = ${fmt(R.h)} 喺定義域入面：${fA(R.h)} = ${fmt(R.k)}</span>`:`<span class="cand">頂點 ${X} = ${fmt(R.h)} <b>唔喺</b>定義域入面（或者喺端點），所以由端點決定</span>`);
+ }
+ const out=L.map(t=>t);
+ const subs=C.map(c=>`<span class="cand">${candLine(c)}</span>`);
+ out.push(...subs);
+ let end=`⇒ ${isFinite(R.mn)?`最低 ${fmt(R.mn)}`:'冇下限'}，${isFinite(R.mx)?`最高 ${fmt(R.mx)}`:'冇上限'}，值域：<mark>${rangeTxt(R)}</mark>`;
+ const miss=[];
+ if(isFinite(R.mn)&&!R.mnI)miss.push(fmt(R.mn));
+ if(isFinite(R.mx)&&!R.mxI)miss.push(fmt(R.mx));
+ if(miss.length)end+=`。${miss.join(' 同 ')} 攞唔到，因為對應嘅端點唔包括喺定義域入面，所以用 &lt;`;
+ out.push(end);
+ return out;
+}
+
+/* ---------- graph ---------- */
+const g=$('#g');let GEO=null;
+function nice(span,n){const raw=span/n,p=10**Math.floor(Math.log10(raw)),m=raw/p;return (m<1.5?1:m<3.5?2:m<7.5?5:10)*p}
+function drawLab(){
+ const W=g.clientWidth,H=g.clientHeight;if(!W||!H)return;
+ const nar=W<520,bz=nar?14:18,L=nar?56:70,Rm=12,T=14,B=52,pw=W-L-Rm,ph=H-T-B;
+ const {x0,x1,y0,y1}=S.v;
+ const px=x=>L+(x-x0)/(x1-x0)*pw,py=y=>Math.max(-9999,Math.min(9999,T+(y1-y)/(y1-y0)*ph));
+ GEO={L,pw,x0,x1};
+ const D=dom(),R=range(D),xr=T+ph+17,yr=L-bz/2-3;
+ let o=`<defs><clipPath id="cp"><rect x="${L}" y="${T}" width="${pw}" height="${ph}"/></clipPath></defs><rect x="${L}" y="${T}" width="${pw}" height="${ph}" fill="var(--bg)" stroke="var(--line)"/>`;
+ const sx=nice(x1-x0,Math.max(3,pw/(nar?78:64))),sy=nice(y1-y0,Math.max(3,ph/46));
+ let gr='',tk='';
+ for(let i=Math.ceil(x0/sx-1e-9);i*sx<=x1+1e-9;i++){const q=px(i*sx);gr+=`<line x1="${q}" y1="${T}" x2="${q}" y2="${T+ph}"/>`;tk+=`<text class="tk" x="${q}" y="${T+ph+42}" text-anchor="middle">${fmt(i*sx)}</text>`}
+ for(let i=Math.ceil(y0/sy-1e-9);i*sy<=y1+1e-9;i++){const q=py(i*sy);gr+=`<line x1="${L}" y1="${q}" x2="${L+pw}" y2="${q}"/>`;tk+=`<text class="tk" x="${L-bz-9}" y="${q+4.5}" text-anchor="end">${fmt(i*sy)}</text>`}
+ o+=`<g stroke="var(--grid)">${gr}</g>`;
+ if(!D.empty&&!D.isInt&&(isFinite(D.lo)||isFinite(D.hi))){const a=Math.max(D.lo,x0),b=Math.min(D.hi,x1);if(a<b)o+=`<rect x="${px(a)}" y="${T}" width="${px(b)-px(a)}" height="${ph}" fill="var(--blue)" opacity=".06"/>`}
+ if(!D.empty){
+  if(R.set){for(const y of R.set)if(y>=y0&&y<=y1)o+=`<line x1="${L}" x2="${L+pw}" y1="${py(y)}" y2="${py(y)}" stroke="var(--red)" stroke-opacity=".4" stroke-dasharray="3 5"/>`}
+  else if(isFinite(R.mn)||isFinite(R.mx)){const c=Math.max(R.mn,y0),d=Math.min(R.mx,y1);if(c<d)o+=`<rect x="${L}" y="${py(d)}" width="${pw}" height="${py(c)-py(d)}" fill="var(--red)" opacity=".06"/>`}
+ }
+ if(x0<0&&x1>0)o+=`<line x1="${px(0)}" y1="${T}" x2="${px(0)}" y2="${T+ph}" stroke="var(--mute)" stroke-width="1.4"/><text class="lm" x="${px(0)+8}" y="${T+18}" font-style="italic">y</text>`;
+ if(y0<0&&y1>0)o+=`<line x1="${L}" y1="${py(0)}" x2="${L+pw}" y2="${py(0)}" stroke="var(--mute)" stroke-width="1.4"/><text class="lm" x="${L+pw-14}" y="${py(0)-8}" font-style="italic">x</text>`;
+ const path=(a,b,n)=>{let d='';for(let i=0;i<=n;i++){const x=a+(b-a)*i/n;d+=(i?'L':'M')+px(x).toFixed(1)+' '+py(F(x)).toFixed(1)}return d};
+ let cv=`<path d="${path(x0,x1,260)}" fill="none" stroke="var(--mute)" stroke-width="1.6" stroke-dasharray="5 6" opacity=".7"/>`;
+ const q=isQ(),h=q?-S.b/(2*S.a):0,k=q?F(h):0;
+ if(q&&h>x0&&h<x1){cv+=`<line x1="${px(h)}" y1="${T}" x2="${px(h)}" y2="${T+ph}" stroke="var(--mute)" stroke-dasharray="2 5"/>`}
+ if(!D.empty){
+  if(D.isInt){for(const x of D.ints)if(x>=x0&&x<=x1)cv+=`<circle cx="${px(x)}" cy="${py(F(x))}" r="5.5" fill="var(--ink)"/>`}
+  else{
+   const a=Math.max(D.lo,x0),b=Math.min(D.hi,x1);
+   if(a<=b){
+    cv+=`<path d="${path(a,b,320)}" fill="none" stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+    for(const [e,inc] of [[D.lo,D.li],[D.hi,D.hiI]])if(isFinite(e)&&e>=x0&&e<=x1)cv+=`<circle cx="${px(e)}" cy="${py(F(e))}" r="6" fill="${inc?'var(--ink)':'var(--bg)'}" stroke="var(--ink)" stroke-width="2.4"/>`;
+   }
+  }
+ }
+ if(q&&h>x0&&h<x1&&k>y0&&k<y1)cv+=`<circle cx="${px(h)}" cy="${py(k)}" r="4" fill="var(--mute)"/>`;
+ o+=`<g clip-path="url(#cp)">${cv}</g>`;
+ if(q&&h>x0&&h<x1&&k>y0&&k<y1){
+  let lx=px(h)+10,an='start';if(lx>L+pw-140){lx=px(h)-10;an='end'}
+  let ly=py(k)+(S.a>0?26:-16);ly=Math.max(T+18,Math.min(T+ph-10,ly));
+  o+=`<text class="lb" x="${lx}" y="${ly}" text-anchor="${an}">頂點 (${fmt(h)}, ${fmt(k)})</text>`;
+ }
+ if(q&&h>x0&&h<x1){
+  let lx=px(h)+6,an='start';if(lx>L+pw-110){lx=px(h)-6;an='end'}
+  const ly=Math.abs(px(h)-px(0))<46?T+40:T+20;
+  o+=`<text class="lb" x="${lx}" y="${ly}" text-anchor="${an}" style="fill:var(--mute)">對稱軸 x = ${fmt(h)}</text>`;
+ }
+ /* rulers */
+ o+=`<line x1="${L}" y1="${xr}" x2="${L+pw}" y2="${xr}" stroke="var(--grid)" stroke-width="10" stroke-linecap="round"/><line x1="${yr}" y1="${T}" x2="${yr}" y2="${T+ph}" stroke="var(--grid)" stroke-width="${bz}"/>`;
+ const bar=(isX,a,ai,b,bi,col,w)=>{
+  const lo=isX?x0:y0,hi=isX?x1:y1,ca=Math.max(a,lo),cb=Math.min(b,hi);if(ca>cb)return '';
+  const P=v=>isX?px(v):py(v);
+  let s=isX?`<line x1="${P(ca)}" y1="${xr}" x2="${P(cb)}" y2="${xr}" stroke="${col}" stroke-width="${w}"/>`:`<line x1="${yr}" y1="${P(ca)}" x2="${yr}" y2="${P(cb)}" stroke="${col}" stroke-width="${w}"/>`;
+  const end=(v,inc,low)=>{
+   if(isFinite(v)&&v>=lo&&v<=hi){const c=P(v),[cx,cy]=isX?[c,xr]:[yr,c];return `<circle cx="${cx}" cy="${cy}" r="${Math.min(w/2+2.5,8)}" fill="${inc?col:'var(--bg)'}" stroke="${col}" stroke-width="2.4"/>`}
+   const c=P(low?lo:hi),z=7;
+   if(isX){const d=low?-1:1;return `<path d="M${c+d*z} ${xr}L${c-d*2} ${xr-z}L${c-d*2} ${xr+z}Z" fill="${col}"/>`}
+   const d=low?1:-1;return `<path d="M${yr} ${c+d*z}L${yr-z} ${c-d*2}L${yr+z} ${c-d*2}Z" fill="${col}"/>`;
+  };
+  return s+end(a,ai,true)+end(b,bi,false);
+ };
+ const cd={R:[-Infinity,0,Infinity,0],ge0:[0,1,Infinity,0],gt0:[0,0,Infinity,0],le0:[-Infinity,0,0,1]}[S.cod];
+ if(cd)o+=bar(false,cd[0],cd[1],cd[2],cd[3],'var(--codc)',bz);
+ else if(y1-y0<=60){for(let n=Math.ceil(y0);n<=y1;n++)o+=`<circle cx="${yr}" cy="${py(n)}" r="4" fill="var(--codc)"/>`}
+ else o+=`<line x1="${yr}" y1="${T}" x2="${yr}" y2="${T+ph}" stroke="var(--codc)" stroke-width="${bz}" stroke-dasharray="2 3"/>`;
+ if(!D.empty){
+  if(R.set){for(const y of R.set)if(y>=y0&&y<=y1)o+=`<circle cx="${yr}" cy="${py(y)}" r="4.5" fill="var(--red)"/>`}
+  else o+=bar(false,R.mn,R.mnI,R.mx,R.mxI,'var(--red)',6);
+  if(D.isInt){for(const x of D.ints)if(x>=x0&&x<=x1)o+=`<circle cx="${px(x)}" cy="${xr}" r="5" fill="var(--blue)"/>`}
+  else o+=bar(true,D.lo,D.li,D.hi,D.hiI,'var(--blue)',8);
+ }
+ o+=tk;
+ /* trace */
+ const t=S.tx,qx=px(t);
+ if(t>=x0-1e-9&&t<=x1+1e-9){
+  if(inDom(D,t)){
+   const y=F(t),qy=py(y);
+   if(y>=y0&&y<=y1){
+    o+=`<line x1="${qx}" y1="${qy}" x2="${qx}" y2="${xr}" stroke="var(--blue)" stroke-width="2" stroke-dasharray="5 4"/><line x1="${yr}" y1="${qy}" x2="${qx}" y2="${qy}" stroke="var(--red)" stroke-width="2" stroke-dasharray="5 4"/><circle cx="${qx}" cy="${qy}" r="7" fill="var(--ink)" stroke="var(--bg)" stroke-width="2.5"/>`;
+    let lx=qx+12,an='start';if(lx>L+pw-120){lx=qx-12;an='end'}
+    let ly=qy-13;if(ly<T+18)ly=qy+26;
+    o+=`<text class="lm" x="${lx}" y="${ly}" text-anchor="${an}">(${fmt(t)}, ${fmt(y)})</text>`;
+   }
+  }else{
+   let lx=qx+8,an='start';if(lx>L+pw-120){lx=qx-8;an='end'}
+   o+=`<line x1="${qx}" y1="${T}" x2="${qx}" y2="${T+ph}" stroke="var(--mute)" stroke-width="1.6" stroke-dasharray="3 4"/><text class="lb" x="${lx}" y="${T+20}" text-anchor="${an}" style="fill:var(--mute)">x = ${fmt(t)} 唔喺定義域內</text>`;
+  }
+ }
+ g.innerHTML=o;
+}
+const lro=new ResizeObserver(drawLab);lro.observe(g);
+
+function traceTxt(){
+ const D=dom(),t=S.tx;
+ $('#to').innerHTML=inDom(D,t)?`當 ${X} = ${fmt(t)}，函數值 ${fA(t)} = ${fmt(F(t))}`:`${X} = ${fmt(t)} <span>唔喺定義域入面，所以冇函數值：${fA(t)} 無定義。</span>`;
+}
+function setTxRange(){
+ const D=dom(),r=$('#tx');
+ r.step=D.isInt?1:0.1;r.min=D.isInt?Math.ceil(S.v.x0):Math.ceil(S.v.x0*10)/10;r.max=D.isInt?Math.floor(S.v.x1):Math.floor(S.v.x1*10)/10;
+ S.tx=Math.max(+r.min,Math.min(+r.max,S.tx));if(D.isInt)S.tx=Math.round(S.tx);
+ r.value=S.tx;
+}
+function fit(){
+ const D=dom(),q=isQ(),h=q?-S.b/(2*S.a):0,fl=isFinite(D.lo),fh=isFinite(D.hi);
+ let x0,x1;
+ if(!fl&&!fh){
+  if(q){const w=Math.min(12,Math.max(2.5,Math.sqrt(9/Math.abs(S.a))));x0=Math.min(h-w,-1);x1=Math.max(h+w,1)}
+  else{x0=-6;x1=6}
+ }else{
+  const ks=[0];if(fl)ks.push(D.lo);if(fh)ks.push(D.hi);if(q)ks.push(h);
+  const p=Math.min(...ks),r=Math.max(...ks),sp=Math.max(r-p,2),pad=Math.max(.6,sp*.14),ext=Math.max(4,sp*.4);
+  x0=fl&&D.lo<=p+1e-9?p-pad:(fl?p-pad:p-ext);x1=fh?r+pad:r+ext;
+ }
+ let ys=[];
+ if(D.isInt&&!D.empty)ys=D.ints.map(F);
+ else{const a=D.empty?x0:Math.max(x0,D.lo),b=D.empty?x1:Math.min(x1,D.hi),[sa,sb]=a<b?[a,b]:[x0,x1];for(let i=0;i<=200;i++)ys.push(F(sa+(sb-sa)*i/200))}
+ ys.push(0);
+ let y0=Math.min(...ys),y1=Math.max(...ys);
+ if(y1-y0<4){const m=(y0+y1)/2;y0=m-2;y1=m+2}
+ const pd=(y1-y0)*.12;
+ S.v={x0,x1,y0:y0-pd,y1:y1+pd};
+ setTxRange();
+}
+function inView(){
+ const {x0,x1,y0,y1}=S.v,D=dom();if(D.empty)return true;
+ const a=Math.max(x0,D.lo),b=Math.min(x1,D.hi);if(a>b)return false;
+ let vis=false;for(let i=0;i<=60;i++){const y=F(a+(b-a)*i/60);if(y>=y0&&y<=y1){vis=true;break}}
+ if(!vis)return false;
+ if(isQ()){const h=-S.b/(2*S.a),k=F(h);if(inDom(D,h)&&(h<x0||h>x1||k<y0||k>y1))return false}
+ return true;
+}
+function update(){
+ const D=dom(),R=range(D),ok=valid(R);
+ $('#sum').innerHTML=`<span class="f">${FX} = ${poly()}</span><span><b class="cb">定義域</b>${domTxt(D)}</span><span><b class="cc">上域</b>${COD[S.cod].t}</span><span><b class="cr">值域</b>${rangeTxt(R)}</span>`;
+ $('#dv').innerHTML=domTxt(D);$('#cv').innerHTML=COD[S.cod].t;$('#rv').innerHTML=rangeTxt(R);
+ $('#dw').innerHTML=domWhy(D).map(t=>`<li>${t}</li>`).join('');
+ $('#cw').innerHTML=codWhy().map(t=>`<li>${t}</li>`).join('');
+ $('#rw').innerHTML=rangeWhy(D,R).map(t=>t.startsWith('<span class="cand">')?`<li class="sub">${t}</li>`:`<li>${t}</li>`).join('');
+ const vd=$('#vd'),vx=$('#vdx');
+ if(D.empty){vd.className='verdict bad';vd.innerHTML='✗ 定義域係空嘅';vx.innerHTML='請調整左右邊界：左邊界要細過右邊界。'}
+ else if(ok){const sp=spare(R);vd.className='verdict ok';vd.innerHTML='✓ 值域喺上域入面';vx.innerHTML='值域入面每個值都喺上域入面，所以呢個函數定義得冇問題。'+(sp!==undefined?` 留意上域入面嘅 ${fmt(sp)} 冇任何 ${X} 值對應：值域可以細過上域。`:' 而家值域剛好等於上域。')}
+ else{const bx=badX(D);vd.className='verdict bad';vd.innerHTML=bx!==undefined?`✗ ${fA(bx)} = ${fmt(F(bx))}，唔喺上域入面`:'✗ 有函數值唔喺上域入面';vx.innerHTML=`有函數值唔喺上域（${COD[S.cod].t}）入面，所以呢個定義有問題。可以改大上域，或者收窄定義域。`}
+ traceTxt();drawLab();
+}
+
+/* ---------- controls ---------- */
+const KEYS=['a','b','c'];
+function syncCtl(){
+ document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===S.t));
+ $('#fx').innerHTML=S.t==='q'?`${FX} = ${I('a')}${X}² + ${I('b')}${X} + ${I('c')}`:`${FX} = ${I('a')}${X} + ${I('b')}`;
+ $('#row-c').style.display=S.t==='q'?'':'none';
+ $('#hint').innerHTML=S.t==='q'?`${X}² 項係數 ${I('a')} > 0：開口向上；${I('a')} < 0：開口向下。常數項 ${I('c')} 係 y 軸截距（y-intercept）。`:`${I('a')} 係斜率（slope），${I('b')} 係 y 軸截距（y-intercept）。`;
+ for(const k of KEYS){$('#r-'+k).value=S[k];$('#n-'+k).value=S[k]}
+ $('#loT').value=S.loT;$('#hiT').value=S.hiT;$('#lo').value=S.lo;$('#hi').value=S.hi;
+ $('#lo').disabled=S.loT==='none';$('#hi').disabled=S.hiT==='none';
+ const ok=S.loT!=='none'&&S.hiT!=='none';if(!ok)S.int=false;
+ $('#int').disabled=!ok;$('#int').checked=S.int;$('#intn').textContent=ok?'':'（要先設定左右兩邊）';
+ $('#cod').value=S.cod;
+}
+function goodTx(){
+ const D=dom();if(D.empty)return 0;
+ if(D.isInt)return D.ints[Math.min(D.ints.length-1,Math.floor(D.ints.length/2)+1)];
+ const c=[];if(isQ())c.push(Math.round(-S.b/(2*S.a))+1);
+ if(isFinite(D.lo)&&isFinite(D.hi))c.push(Math.round((D.lo+D.hi)/2*2)/2);
+ if(isFinite(D.lo))c.push(D.lo+1);if(isFinite(D.hi))c.push(D.hi-1);c.push(1,0);
+ return c.find(x=>inDom(D,x))??0;
+}
+const PRE=[
+ {n:`y = x² − 4x + 3`,p:{t:'q',a:1,b:-4,c:3}},
+ {n:'拋波高度（物理）',p:{t:'q',a:-5,b:20,c:0,loT:'ge',lo:0,hiT:'le',hi:4,note:`${X} 係時間（秒），${FX} 係球嘅高度（米）。時間唔可以係負數，而 ${X} = 4 時球跌返落地，所以定義域係 0 ≤ ${X} ≤ 4。`}},
+ {n:'°C 轉 °F（溫度）',p:{t:'l',a:1.8,b:32,loT:'ge',lo:-273,note:`${X} 係攝氏溫度，${FX} 係華氏溫度。冇溫度可以低過絕對零度（大約 −273 °C），所以定義域係 ${X} ≥ −273。`}},
+ {n:'y = 2x + 1',p:{t:'l',a:2,b:1}},
+ {n:'常值函數 y = 3',p:{t:'l',a:0,b:3}},
+ {n:'定義域只取整數',p:{t:'q',a:1,b:0,c:0,loT:'ge',lo:-3,hiT:'le',hi:3,int:true}},
+ {n:'唔包括端點',p:{t:'q',a:1,b:0,c:0,loT:'gt',lo:-1,hiT:'lt',hi:2}},
+ {n:'上域唔夠大',p:{t:'l',a:1,b:-3,cod:'ge0'}},
+];
+function apply(p){
+ Object.assign(S,{t:'q',a:1,b:0,c:0,loT:'none',lo:-2,hiT:'none',hi:3,int:false,cod:'R',note:''},p);
+ syncCtl();fit();S.tx=goodTx();setTxRange();update();
+}
+$('#pre').innerHTML=PRE.map((p,i)=>`<button data-i="${i}">${p.n}</button>`).join('');
+$('#pre').addEventListener('click',e=>{const b=e.target.closest('button');if(b)apply(PRE[+b.dataset.i].p)});
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{S.t=b.dataset.t;syncCtl();fit();S.tx=goodTx();setTxRange();update()}));
+for(const k of KEYS){
+ const r=$('#r-'+k),n=$('#n-'+k);
+ r.addEventListener('input',()=>{S[k]=+r.value;n.value=S[k];update()});
+ n.addEventListener('input',()=>{if(n.value===''||!isFinite(+n.value))return;S[k]=+n.value;r.value=S[k];update()});
+ const after=()=>{if(!inView()){fit();update()}};
+ r.addEventListener('change',after);n.addEventListener('change',after);
+}
+const domChange=()=>{S.loT=$('#loT').value;S.hiT=$('#hiT').value;if($('#lo').value!=='')S.lo=+$('#lo').value;if($('#hi').value!=='')S.hi=+$('#hi').value;S.int=$('#int').checked;S.note='';syncCtl();fit();if(!inDom(dom(),S.tx))S.tx=goodTx();setTxRange();update()};
+['#loT','#hiT','#int'].forEach(s=>$(s).addEventListener('change',domChange));
+['#lo','#hi'].forEach(s=>$(s).addEventListener('change',domChange));
+$('#cod').addEventListener('change',()=>{S.cod=$('#cod').value;update()});
+$('#tx').addEventListener('input',()=>{S.tx=+$('#tx').value;traceTxt();drawLab()});
+const pick=e=>{if(!GEO)return;const r=g.getBoundingClientRect(),D=dom();let x=GEO.x0+(e.clientX-r.left-GEO.L)/GEO.pw*(GEO.x1-GEO.x0);x=Math.max(GEO.x0,Math.min(GEO.x1,x));S.tx=D.isInt?Math.round(x):Math.round(x*10)/10;$('#tx').value=S.tx;traceTxt();drawLab()};
+g.addEventListener('pointerdown',pick);
+g.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.buttons)pick(e)});
+const zoom=f=>{const v=S.v,cx=(v.x0+v.x1)/2,cy=(v.y0+v.y1)/2,hx=(v.x1-v.x0)/2*f,hy=(v.y1-v.y0)/2*f;S.v={x0:cx-hx,x1:cx+hx,y0:cy-hy,y1:cy+hy};setTxRange();traceTxt();drawLab()};
+$('#zin').addEventListener('click',()=>zoom(.7));$('#zout').addEventListener('click',()=>zoom(1.45));$('#zfit').addEventListener('click',()=>{fit();traceTxt();drawLab()});
+
+/* ---------- function machine ---------- */
+const mach=()=>{const v=$('#mi').value;if(v===''||!isFinite(+v)){$('#mo').textContent='?';$('#mc').innerHTML='';return}const x=+v;$('#mo').textContent=fmt(2*x+1);$('#mc').innerHTML=`${fA(x)} = 2(${fmt(x)}) + 1 = ${fmt(2*x+1)}`};
+$('#mi').addEventListener('input',mach);mach();
+
+/* ---------- arrow diagrams ---------- */
+const AD=[
+ {tab:`f(x) = 2x + 1`,t:`${FX} = 2${X} + 1`,X:[1,2,3,4],Y:[2,3,4,5,6,7,8,9],A:[[1,3],[2,5],[3,7],[4,9]],ok:1,n:`每個 ${X} 值都有<b>剛好一個</b>函數值，所以係函數。留意上域入面嘅 2、4、6、8 冇箭頭指住：佢哋喺上域，但唔喺值域。`},
+ {tab:`f(x) = x²`,t:`${FX} = ${X}²`,X:[-2,-1,0,1,2],Y:[0,1,2,3,4],A:[[-2,4],[-1,1],[0,0],[1,1],[2,4]],ok:1,n:`−2 同 2 都去 4，−1 同 1 都去 1。<b>多對一（many-to-one）係冇問題嘅</b>，所以仍然係函數。`},
+ {tab:'平方等於 x 嘅數',t:`「平方等於 ${X} 嘅數」`,X:[1,4,9],Y:[-3,-2,-1,1,2,3],A:[[1,1],[1,-1],[4,2],[4,-2],[9,3],[9,-3]],ok:0,n:`4 同時指去 2 同 −2：<b>一對多（one-to-many）</b>，一個 ${X} 值有兩個對應值，所以唔係函數。如果規定只要正數嗰個（即係 √${X}），就會變返函數。`},
+ {tab:`f(x) = 1 ÷ x`,t:`${FX} = 1 ÷ ${X}`,X:[-1,0,1,2],Y:[-1,0.5,1],A:[[-1,-1],[1,1],[2,.5]],ok:0,n:`0 冇箭頭：1 ÷ 0 無定義，<b>定義域入面有個 ${X} 值冇函數值</b>，所以唔係函數。將 0 由定義域剔走就搞掂。`},
+];
+let adI=0;const adw=$('#adw'),ad=$('#ad');
+function arrows(adw,ad,e){
+ const W=adw.clientWidth;if(!W)return;
+ const n=Math.max(e.X.length,e.Y.length),sp=36,H=n*sp+100;
+ if(adw.style.height!==H+'px')adw.style.height=H+'px';
+ const c1=W*.27,c2=W*.73,rx=Math.min(80,W*.18),ry=(n*sp+20)/2,cy=48+ry;
+ const pos=(arr,v)=>cy-(arr.length-1)*sp/2+arr.indexOf(v)*sp;
+ const cnt=new Map();for(const [a] of e.A)cnt.set(a,(cnt.get(a)||0)+1);
+ const hit=new Set(e.A.map(p=>p[1]));
+ let o=`<defs><marker id="mk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker><marker id="mr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--red)"/></marker></defs>`;
+ o+=`<ellipse cx="${c1}" cy="${cy}" rx="${rx}" ry="${ry}" fill="var(--domc)" stroke="var(--blue)" stroke-width="1.5"/><ellipse cx="${c2}" cy="${cy}" rx="${rx}" ry="${ry}" fill="var(--bg)" stroke="var(--red)" stroke-width="1.5" stroke-opacity=".55"/>`;
+ o+=`<text class="lb" x="${c1}" y="24" text-anchor="middle" style="fill:var(--blue)">${e.lx||'定義域'}</text><text class="lb" x="${c2}" y="24" text-anchor="middle" style="fill:var(--red)">${e.ly||'上域'}</text>`;
+ for(const [a,b] of e.A){const y1=pos(e.X,a),y2=pos(e.Y,b),bad=!e.ok&&cnt.get(a)>1,m=(c1+c2)/2;o+=`<path d="M${c1+16} ${y1}C${m} ${y1} ${m} ${y2} ${c2-24} ${y2}" fill="none" stroke="var(--${bad?'red':'ink'})" stroke-width="${bad?2.4:1.6}" marker-end="url(#${bad?'mr':'mk'})"/>`}
+ for(const v of e.X){const y=pos(e.X,v),none=!cnt.has(v);o+=`<circle cx="${c1+10}" cy="${y}" r="4.5" fill="${none?'var(--bg)':'var(--blue)'}" stroke="${none?'var(--red)':'var(--blue)'}" stroke-width="2"/><text class="lm" x="${c1-4}" y="${y+5}" text-anchor="end" style="fill:${none?'var(--red)':'var(--ink)'}">${fmt(v)}</text>`;if(none)o+=`<text class="lb" x="${c1+22}" y="${y+5}" style="fill:var(--red)">冇對應值</text>`}
+ for(const v of e.Y){const y=pos(e.Y,v),h=hit.has(v);o+=`<circle cx="${c2-14}" cy="${y}" r="4.5" fill="${h?'var(--red)':'var(--bg)'}" stroke="${h?'var(--red)':'var(--mute)'}" stroke-width="2"/><text class="lm" x="${c2}" y="${y+5}" style="fill:${h?'var(--ink)':'var(--mute)'}">${fmt(v)}</text>`}
+ ad.innerHTML=o;
+}
+const drawAD=()=>arrows(adw,ad,AD[adI]);
+function adText(){
+ const e=AD[adI],rg=[...new Set(e.A.map(p=>p[1]))].sort((a,b)=>a-b);
+ $('#adx').innerHTML=`<p class="sets">${e.t}</p><p><span class="badge ${e.ok?'ok':'bad'}">${e.ok?'✓ 係函數':'✗ 唔係函數'}</span></p><button class="ex" data-ex="x-ad" aria-expanded="false"><b>＋</b><span>解說</span></button><div class="exb" id="x-ad" hidden><p>${e.n}</p>`+(e.ok?`<p class="sets"><b class="cb">定義域</b> {${e.X.map(fmt).join(', ')}}<br><b class="cc">上域</b> {${e.Y.map(fmt).join(', ')}}<br><b class="cr">值域</b> {${rg.map(fmt).join(', ')}}</p>`:'')+'</div>';
+ if(ALL)syncAll();
+ document.querySelectorAll('#adt button').forEach((b,i)=>b.setAttribute('aria-pressed',i===adI));
+}
+$('#adt').innerHTML=AD.map((e,i)=>`<button data-i="${i}">${e.tab}</button>`).join('');
+$('#adt').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;adI=+b.dataset.i;adText();drawAD()});
+adText();const aro=new ResizeObserver(drawAD);aro.observe(adw);
+
+/* ---------- vertical line test ---------- */
+const VC=[
+ {n:`${Y} = ${X}² − 2`,ys:x=>[x*x-2],pts:()=>{const a=[];for(let i=0;i<=200;i++){const x=-5+i/20;a.push([x,x*x-2])}return a},ok:1},
+ {n:`${Y} = 0.5${X} + 1`,ys:x=>[.5*x+1],pts:()=>[[-5,-1.5],[5,3.5]],ok:1},
+ {n:`${X}² + ${Y}² = 9（圓）`,ys:x=>Math.abs(x)<3-1e-9?[Math.sqrt(9-x*x),-Math.sqrt(9-x*x)]:near(Math.abs(x),3)?[0]:[],pts:()=>{const a=[];for(let i=0;i<=200;i++){const t=i/200*2*Math.PI;a.push([3*Math.cos(t),3*Math.sin(t)])}return a},ok:0},
+ {n:`${X} = ${Y}² − 2`,ys:x=>x>-2+1e-9?[Math.sqrt(x+2),-Math.sqrt(x+2)]:near(x,-2)?[0]:[],pts:()=>{const a=[];for(let i=0;i<=200;i++){const y=-3.2+i*6.4/200;a.push([y*y-2,y])}return a},ok:0},
+];
+let vI=0,vX=1;const vw=$('#vw'),vs=$('#vs');let VG=null;
+function drawVLT(){
+ const W=vw.clientWidth,H=vw.clientHeight;if(!W||!H)return;
+ const u=Math.min(W,H)/11,cx=W/2,cy=H/2,P=(x,y)=>[cx+x*u,cy-y*u];VG={u,cx};
+ let o=`<rect width="${W}" height="${H}" fill="var(--bg)"/><g stroke="var(--grid)">`;
+ for(let i=-5;i<=5;i++){o+=`<line x1="${cx+i*u}" y1="${cy-5.5*u}" x2="${cx+i*u}" y2="${cy+5.5*u}"/><line x1="${cx-5.5*u}" y1="${cy-i*u}" x2="${cx+5.5*u}" y2="${cy-i*u}"/>`}
+ o+=`</g><line x1="${cx-5.5*u}" y1="${cy}" x2="${cx+5.5*u}" y2="${cy}" stroke="var(--mute)" stroke-width="1.4"/><line x1="${cx}" y1="${cy-5.5*u}" x2="${cx}" y2="${cy+5.5*u}" stroke="var(--mute)" stroke-width="1.4"/>`;
+ for(const i of [-4,-2,2,4])o+=`<text class="tk" x="${cx+i*u}" y="${cy+18}" text-anchor="middle">${fmt(i)}</text><text class="tk" x="${cx-8}" y="${cy-i*u+4}" text-anchor="end">${fmt(i)}</text>`;
+ const C=VC[vI],d=C.pts().map((p,i)=>{const [a,b]=P(p[0],p[1]);return (i?'L':'M')+a.toFixed(1)+' '+b.toFixed(1)}).join('');
+ o+=`<svg x="${cx-5.5*u}" y="${cy-5.5*u}" width="${11*u}" height="${11*u}" viewBox="${cx-5.5*u} ${cy-5.5*u} ${11*u} ${11*u}" overflow="hidden"><path d="${d}" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/></svg>`;
+ const lx=cx+vX*u,ys=C.ys(vX),col=ys.length>1?'var(--red)':'var(--blue)';
+ o+=`<line x1="${lx}" y1="${cy-5.5*u}" x2="${lx}" y2="${cy+5.5*u}" stroke="var(--blue)" stroke-width="3"/>`;
+ for(const y of ys){const [a,b]=P(vX,y);o+=`<circle cx="${a}" cy="${b}" r="8" fill="${col}" stroke="var(--bg)" stroke-width="3"/>`}
+ vs.innerHTML=o;
+ const n=ys.length;
+ const pos=n===0?`${X} = ${fmt(vX)}：條線冇同圖像相交（呢個 ${X} 唔喺定義域入面），唔影響結論。`:n===1?`${X} = ${fmt(vX)}：相交一次，${Y} = ${fmt(ys[0])}。`:`${X} = ${fmt(vX)}：相交兩次，${Y} = ${fmt(ys[0])} 同 ${fmt(ys[1])}。一個 ${X} 值有兩個 ${Y} 值！`;
+ $('#vr').innerHTML=pos+'<br>'+(C.ok?'整個圖像：任何位置嘅垂直線都最多同圖像相交一次 → <b>係函數</b>。':'整個圖像：搵到同圖像相交兩次嘅垂直線 → <b>唔係函數</b>。');
+}
+$('#vtt').innerHTML=VC.map((c,i)=>`<button data-i="${i}">${c.n}</button>`).join('');
+const vtab=()=>document.querySelectorAll('#vtt button').forEach((b,i)=>b.setAttribute('aria-pressed',i===vI));vtab();
+$('#vtt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;vI=+b.dataset.i;vtab();drawVLT()});
+$('#vx').addEventListener('input',()=>{vX=+$('#vx').value;drawVLT()});
+const vpick=e=>{if(!VG)return;const r=vs.getBoundingClientRect();vX=Math.max(-5,Math.min(5,Math.round((e.clientX-r.left-VG.cx)/VG.u*10)/10));$('#vx').value=vX;drawVLT()};
+vs.addEventListener('pointerdown',vpick);vs.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.buttons)vpick(e)});
+const vro=new ResizeObserver(drawVLT);vro.observe(vw);
+
+/* ---------- gallery ---------- */
+const A=Infinity;
+const GAL=[
+ {zh:'三次函數',en:'cubic function',fe:`${Y} = ${X}³ − 3${X}`,f:x=>x**3-3*x,xr:[-2.8,2.8],yr:[-4,4],dS:[[-A,A,'a','a']],rS:[[-A,A,'a','a']],d:'所有實數',r:'所有實數',w:`有升有跌，但兩邊最終都無限延伸，所以任何 ${Y} 值都取得到。`,l:'線性函數係一次、二次函數係二次、呢個係三次，佢哋都屬於多項式（polynomial）家族。'},
+ {zh:'反變的圖像',en:'inverse variation',fe:`${Y} = 1 ÷ ${X}`,f:x=>1/x,gap:0,xr:[-4,4],yr:[-4,4],dS:[[-A,0,'a','o'],[0,A,'o','a']],rS:[[-A,0,'a','o'],[0,A,'o','a']],d:`${X} ≠ 0`,r:`${Y} ≠ 0`,w:'唔可以除以 0，所以 0 要由定義域剔走；1 除以任何數都唔會等於 0。',l:'「變分」入面嘅反變；物理嘅 Boyle\'s law：p = k ÷ V。'},
+ {zh:'平方根',en:'square root',fe:`${Y} = √${X}`,f:Math.sqrt,xr:[-2,7],yr:[-1,3.2],dS:[[0,A,'c','a']],rS:[[0,A,'c','a']],d:`${X} ≥ 0`,r:`${Y} ≥ 0`,w:'負數冇實數平方根；√ 符號亦規定答案唔係負數。',l:'根式（surds），同埋由面積計返邊長嘅幾何問題。'},
+ {zh:'指數函數',en:'exponential function',fe:`${Y} = 2<sup>${X}</sup>`,f:x=>2**x,xr:[-4,3.3],yr:[-1,8],dS:[[-A,A,'a','a']],rS:[[0,A,'o','a']],d:'所有實數',r:`${Y} > 0`,w:'2 嘅任何次方都係正數。圖像愈向左愈貼近 x 軸，但永遠唔會相交。',l:'「指數函數與對數函數」；細菌繁殖、複利息、放射性衰變。'},
+ {zh:'對數函數',en:'logarithmic function',fe:`${Y} = log ${X}`,f:Math.log10,xr:[-1.5,10],yr:[-2,1.5],dS:[[0,A,'o','a']],rS:[[-A,A,'a','a']],d:`${X} > 0`,r:'所有實數',w:'log 只接受正數；但計出嚟可以係任何實數。',l:'「指數函數與對數函數」；化學嘅 pH = −log[H⁺]、地震黎克特制。'},
+ {zh:'三角函數',en:'trigonometric function',fe:`${Y} = sin ${X}°`,f:x=>Math.sin(x*Math.PI/180),xr:[-360,360],yr:[-1.8,1.8],dS:[[-A,A,'a','a']],rS:[[-1,1,'c','c']],d:'所有實數',r:`−1 ≤ ${Y} ≤ 1`,w:`sin ${X}° 喺 −1 同 1 之間不停重複，好似波浪咁。`,l:'三角函數嘅圖像；聲波、水波、交流電。'},
+];
+$('#gal').innerHTML=GAL.map((G,i)=>`<article class="gc"><div class="fig"><svg data-g="${i}" role="img" aria-label="${G.zh}"></svg></div><div class="in"><h3>${G.zh} <span>${G.en}</span></h3><p class="fe">${G.fe}</p><dl><dt class="cb">定義域</dt><dd>${G.d}</dd><dt class="cr">值域</dt><dd>${G.r}</dd></dl><button class="ex" data-ex="x-g${i}" aria-expanded="false"><b>＋</b><span>點解？</span></button><div class="exb" id="x-g${i}" hidden><p>${G.w}</p><p class="later">之後會見到：${G.l}</p></div></div></article>`).join('');
+function drawMini(svg){
+ const G=GAL[+svg.dataset.g],W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+ const [a,b]=G.xr,[c,d]=G.yr,m=12,px=x=>m+(x-a)/(b-a)*(W-2*m),py=y=>m+(d-y)/(d-c)*(H-2*m),ox=px(0),oy=py(0);
+ let o=`<line x1="${m}" y1="${oy}" x2="${W-m}" y2="${oy}" stroke="var(--line)" stroke-width="1.5"/><line x1="${ox}" y1="${m}" x2="${ox}" y2="${H-m}" stroke="var(--line)" stroke-width="1.5"/>`;
+ const seg=(isX,s,e,st,et,col)=>{
+  const lo=isX?a:c,hi=isX?b:d,P=v=>isX?px(v):py(v),s2=P(Math.max(s,lo)),e2=P(Math.min(e,hi));
+  let r=isX?`<line x1="${s2}" y1="${oy}" x2="${e2}" y2="${oy}" stroke="${col}" stroke-width="5"/>`:`<line x1="${ox}" y1="${s2}" x2="${ox}" y2="${e2}" stroke="${col}" stroke-width="5"/>`;
+  for(const [v,t,low] of [[s,st,1],[e,et,0]]){
+   if(t==='a'){const q=P(low?lo:hi),z=6;r+=isX?`<path d="M${q+(low?-z:z)} ${oy}L${q+(low?2:-2)} ${oy-z}L${q+(low?2:-2)} ${oy+z}Z" fill="${col}"/>`:`<path d="M${ox} ${q+(low?z:-z)}L${ox-z} ${q+(low?-2:2)}L${ox+z} ${q+(low?-2:2)}Z" fill="${col}"/>`}
+   else{const q=P(v);r+=isX?`<circle cx="${q}" cy="${oy}" r="4.5" fill="${t==='c'?col:'var(--bg)'}" stroke="${col}" stroke-width="2"/>`:`<circle cx="${ox}" cy="${q}" r="4.5" fill="${t==='c'?col:'var(--bg)'}" stroke="${col}" stroke-width="2"/>`}
+  }
+  return r;
+ };
+ let dd='',pen=false,prev=null;
+ for(let i=0;i<=260;i++){const x=a+(b-a)*i/260,y=G.f(x);if(G.gap!==undefined&&prev!==null&&prev<G.gap&&x>=G.gap)pen=false;prev=x;if(!isFinite(y)){pen=false;continue}dd+=(pen?'L':'M')+px(x).toFixed(1)+' '+Math.max(-60,Math.min(H+60,py(y))).toFixed(1);pen=true}
+ o+=`<path d="${dd}" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linejoin="round"/>`;
+ for(const s of G.dS)o+=seg(true,...s,'var(--blue)');
+ for(const s of G.rS)o+=seg(false,...s,'var(--red)');
+ svg.innerHTML=o;
+}
+const gro=new ResizeObserver(es=>es.forEach(e=>drawMini(e.target)));
+document.querySelectorAll('#gal svg').forEach(s=>gro.observe(s));
+
+/* ---------- quiz ---------- */
+const QZ=[
+ {q:`${FX} = ${X}² + 2，定義域係所有實數。值域係？`,o:['所有實數',`${Y} ≥ 2`,`${Y} ≥ 0`,`${Y} > 2`],a:1,e:`${X}² ≥ 0，所以 ${X}² + 2 ≥ 2；${X} = 0 時剛好等於 2，所以用「≥」。`,p:{t:'q',a:1,b:0,c:2}},
+ {q:'以下邊一個<b>唔係</b>函數？',o:['每個學生 → 佢嘅學號',`每個實數 ${X} → ${X}²`,`每個正數 ${X} → 平方等於 ${X} 嘅數`,`每個實數 ${X} → 3`],a:2,e:`例如 4 會對應 2 同 −2 兩個值（一對多）。D 係常值函數：每個 ${X} 都對應 3，仍然係函數。`},
+ {q:`${FX} = 3${X} − 1，定義域係 0 ≤ ${X} ≤ 2。值域係？`,o:[`−1 ≤ ${Y} ≤ 5`,`0 ≤ ${Y} ≤ 2`,`−1 ≤ ${Y} ≤ 2`,'所有實數'],a:0,e:`斜率 3 > 0，係遞增函數，最小值同最大值喺兩端：${fA(0)} = −1，${fA(2)} = 5。`,p:{t:'l',a:3,b:-1,loT:'ge',lo:0,hiT:'le',hi:2}},
+ {q:`${FX} = −(${X} − 1)² + 4，定義域係所有實數。值域係？`,o:[`${Y} ≤ 4`,`${Y} ≥ 4`,`${Y} ≤ 1`,`${Y} ≥ −4`],a:0,e:`−(${X} − 1)² ≤ 0，所以 ${FX} ≤ 4。開口向下，頂點 (1, 4) 係最高點，極大值係 4。`,p:{t:'q',a:-1,b:2,c:3}},
+ {q:`${FX} = ${X}²，定義域係 −1 ≤ ${X} ≤ 3。值域係？`,o:[`1 ≤ ${Y} ≤ 9`,`0 ≤ ${Y} ≤ 9`,`−1 ≤ ${Y} ≤ 9`,`0 ≤ ${Y} ≤ 3`],a:1,e:`好多人只代兩端：${fA(-1)} = 1、${fA(3)} = 9，就揀咗 A。但頂點 ${X} = 0 喺定義域入面，${fA(0)} = 0 先係最小值。`,p:{t:'q',a:1,b:0,c:0,loT:'ge',lo:-1,hiT:'le',hi:3}},
+ {q:`如果話 ${FX} = ${X} − 5，定義域係所有實數，上域係 ${Y} ≥ 0。咁樣定義得唔得？`,o:['得，冇問題',`唔得：${fA(1)} = −4 唔喺上域入面`,'得：值域可以大過上域','唔得：定義域唔可以係所有實數'],a:1,e:'每個函數值都一定要喺上域入面。值域可以細過上域，但唔可以超出上域。',p:{t:'l',a:1,b:-5,cod:'ge0'}},
+];
+const ans=[];
+function drawQZ(){
+ $('#qz').innerHTML=QZ.map((Q,i)=>{const d=ans[i]!==undefined;return `<article class="q"><h3>第 ${i+1} 題</h3><p>${Q.q}</p><div class="opts">${Q.o.map((t,j)=>`<button class="opt${d?(j===Q.a?' right':j===ans[i]?' wrong':''):''}" data-q="${i}" data-o="${j}"${d?' disabled':''}><span class="l">${'ABCD'[j]}</span><span>${t}</span></button>`).join('')}</div>${d?`<div class="fb"><b>${ans[i]===Q.a?'答啱！':`答錯，答案係 ${'ABCD'[Q.a]}。`}</b> ${Q.e}${Q.p?`<button class="btn" data-p="${i}">喺實驗室畫出嚟</button>`:''}</div>`:''}</article>`}).join('');
+ const done=ans.filter(v=>v!==undefined).length,right=QZ.filter((Q,i)=>ans[i]===Q.a).length;
+ $('#sc').textContent=done?`答啱 ${right} / ${QZ.length}`:`共 ${QZ.length} 題`;
+}
+$('#qz').addEventListener('click',e=>{
+ const o=e.target.closest('.opt');if(o&&!o.disabled){ans[+o.dataset.q]=+o.dataset.o;drawQZ();return}
+ const p=e.target.closest('[data-p]');if(p){apply(QZ[+p.dataset.p].p);$('#lab').scrollIntoView({behavior:reduce?'auto':'smooth'})}
+});
+$('#qr').addEventListener('click',()=>{ans.length=0;drawQZ()});
+drawQZ();
+
+/* ---------- hero vending machine ---------- */
+let vn=3;
+function vend(){$('#cans').innerHTML=vn?'<svg viewBox="0 0 34 56" aria-hidden="true"><use href="#can"/></svg>'.repeat(vn):'<span class="e">揀吓買幾多罐</span>';$('#vn').textContent=vn;$('#vt').textContent='$'+8*vn;$('#vm').disabled=vn<=0;$('#vp').disabled=vn>=10}
+$('#vm').addEventListener('click',()=>{vn=Math.max(0,vn-1);vend()});
+$('#vp').addEventListener('click',()=>{vn=Math.min(10,vn+1);vend()});
+vend();
+
+/* ---------- everyday examples ---------- */
+function life(){
+ const h=+$('#l1').value,t=+$('#l2').value,s=+$('#l3').value,ht=20*s-5*s*s;
+ $('#l1v').textContent=fmt(h);$('#l1o').textContent='$'+fmt(60*h);$('#l1m').style.width=60*h/480*100+'%';
+ $('#l2v').textContent=fmt(t);$('#l2o').textContent=fmt(20+t)+'%';$('#l2m').style.width=20+t+'%';
+ $('#l3v').textContent=fmt(s);$('#l3o').textContent=fmt(ht)+' 米';$('#l3m').style.width=Math.max(0,ht)/20*100+'%';
+}
+['#l1','#l2','#l3'].forEach(k=>$(k).addEventListener('input',life));life();
+
+/* ---------- small plots ---------- */
+const PLC={
+ ball:{f:t=>20*t-5*t*t,xr:[0,4],yr:[0,24],xt:[0,1,2,3,4],yt:[0,10,20],xl:'時間（秒）',yl:'高度（米）',mk:[2,20,'最高點 (2, 20)']},
+ bat:{f:t=>20+t,xr:[0,80],yr:[0,110],xt:[0,20,40,60,80],yt:[0,50,100],xl:'充電時間（分鐘）',yl:'電量（%）'},
+ soda:{pts:[1,2,3,4,5].map(n=>[n,8*n]),xr:[0,6],yr:[0,48],xt:[0,1,2,3,4,5,6],yt:[0,8,16,24,32,40,48],xl:'罐數 n',yl:'總價 ($)'},
+};
+function plot(svg){
+ const c=PLC[svg.dataset.pl],W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+ const L=40,B=46,T=12,Rm=12,pw=W-L-Rm,ph=H-T-B,[a,b]=c.xr,[lo,hi]=c.yr,px=x=>L+(x-a)/(b-a)*pw,py=y=>T+(hi-y)/(hi-lo)*ph;
+ let o='';
+ for(const t of c.xt)o+=`<line x1="${px(t)}" y1="${T}" x2="${px(t)}" y2="${T+ph}" stroke="var(--grid)"/><text class="tk" x="${px(t)}" y="${T+ph+18}" text-anchor="middle">${fmt(t)}</text>`;
+ for(const t of c.yt)o+=`<line x1="${L}" y1="${py(t)}" x2="${L+pw}" y2="${py(t)}" stroke="var(--grid)"/><text class="tk" x="${L-7}" y="${py(t)+4}" text-anchor="end">${fmt(t)}</text>`;
+ o+=`<line x1="${L}" y1="${T+ph}" x2="${L+pw}" y2="${T+ph}" stroke="var(--mute)" stroke-width="1.4"/><line x1="${L}" y1="${T}" x2="${L}" y2="${T+ph}" stroke="var(--mute)" stroke-width="1.4"/>`;
+ if(c.f){let d='';for(let i=0;i<=120;i++){const x=a+(b-a)*i/120;d+=(i?'L':'M')+px(x).toFixed(1)+' '+py(c.f(x)).toFixed(1)}o+=`<path d="${d}" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>`}
+ if(c.pts)for(const [x,y] of c.pts)o+=`<circle cx="${px(x)}" cy="${py(y)}" r="6" fill="var(--red)"/>`;
+ if(c.mk){const [x,y,t]=c.mk;o+=`<circle cx="${px(x)}" cy="${py(y)}" r="6" fill="var(--red)" stroke="var(--bg)" stroke-width="2.5"/><text class="lb" x="${px(x)}" y="${py(y)+28}" text-anchor="middle">${t}</text>`}
+ o+=`<text class="lb" x="${L+pw}" y="${H-4}" text-anchor="end" style="fill:var(--mute)">${c.xl}</text><text class="lb" x="${L+8}" y="${T+14}" style="fill:var(--mute)">${c.yl}</text>`;
+ svg.innerHTML=o;
+}
+const pro=new ResizeObserver(es=>es.forEach(e=>plot(e.target)));
+document.querySelectorAll('[data-pl]').forEach(s=>pro.observe(s));
+
+/* ---------- independent / dependent picker ---------- */
+const VP=[
+ {s:'買汽水：罐數同總價',o:['罐數','總價'],a:0,e:'罐數由你揀，總價跟住罐數變，所以罐數係自變量，總價係應變量。'},
+ {s:'手機充電：電量同充電時間',o:['電量','充電時間'],a:1,e:'你決定充幾耐，電量跟住充電時間變，所以充電時間係自變量。'},
+ {s:'拋波：時間同高度',o:['時間','高度'],a:0,e:'高度隨住時間改變，所以時間係自變量，高度係應變量。'},
+ {s:'搭的士：車費同行駛路程',o:['車費','行駛路程'],a:1,e:'車費由行駛路程決定，所以行駛路程係自變量，車費係應變量。'},
+];
+const vpa=[];
+function drawPK(){$('#pk').innerHTML=VP.map((v,i)=>`<div class="row"><p>${v.s}</p><div class="ch">${v.o.map((t,j)=>`<button class="btn${vpa[i]===j?(j===v.a?' right':' wrong'):''}" data-v="${i}" data-o="${j}">${t}</button>`).join('')}</div>${vpa[i]!==undefined?`<p class="fb2"><b>${vpa[i]===v.a?'啱！':'再諗吓：'}</b>${v.e}</p>`:''}</div>`).join('')}
+$('#pk').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;vpa[+b.dataset.v]=+b.dataset.o;drawPK()});
+drawPK();
+
+/* ---------- soda arrow diagram ---------- */
+const SODA={X:[1,2,3,4,5],Y:[4,8,12,16,20,24,28,32,36,40],A:[[1,8],[2,16],[3,24],[4,32],[5,40]],ok:1,lx:'定義域（罐數）',ly:'上域（只畫出部分）'};
+const sdw=$('#sdw'),sd=$('#sd');
+const sro=new ResizeObserver(()=>arrows(sdw,sd,SODA));sro.observe(sdw);
+
+apply(PRE[0].p);
+}
+</script>
+</body>
+</html>
