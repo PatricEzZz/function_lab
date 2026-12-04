@@ -285,7 +285,7 @@ table.t{border-collapse:collapse;width:100%;font:17px var(--math)}
   </div>
  </div>
  <div class="wrap vidw" id="vidw" hidden><video id="vid" controls preload="metadata" playsinline src="intro.mp4"></video></div>
- <nav class="wrap nav" aria-label="學習路線"><a href="#life">生活例子</a><a href="#use">有咩用</a><a href="#def">定義</a><a href="#var">自變量與應變量</a><a href="#dom">定義域、上域、值域</a><a href="#lab">實驗室</a><a href="#vlt">垂直線測試</a><a href="#more">其他函數</a><a href="#quiz">小測</a><button class="all" id="all" aria-pressed="false">展開全部解說</button></nav>
+ <nav class="wrap nav" aria-label="學習路線"><a href="#life">生活例子</a><a href="#use">有咩用</a><a href="#def">定義</a><a href="#var">自變量與應變量</a><a href="#dom">Domain, Co-domain, Range</a><a href="#lab">實驗室</a><a href="#vlt">垂直線測試</a><a href="#more">其他函數</a><a href="#quiz">小測</a><button class="all" id="all" aria-pressed="false">展開全部解說</button></nav>
 </header>
 
 <section class="band" id="life">
@@ -398,7 +398,7 @@ table.t{border-collapse:collapse;width:100%;font:17px var(--math)}
    <div><h3>圖像</h3><div class="fig rg"><svg data-pl="soda" role="img" aria-label="汽水總價圖像"></svg></div></div>
   </div>
   <button class="ex" data-ex="x-rep" aria-expanded="false"><b>＋</b><span>解說</span></button>
-  <div class="exb" id="x-rep" hidden>同一部汽水機，可以用表列、代數或者圖像表達，講緊都係同一件事。代數一條式就包晒所有情況，例如 <i>f</i>(4) = 8 × 4 = 32。圖像入面啲點冇連埋一條線，因為唔可以買 2.5 罐，呢點同後面講嘅定義域有關。</div>
+  <div class="exb" id="x-rep" hidden>同一部汽水機，可以用表列、代數或者圖像表達，講緊都係同一件事。代數一條式就包晒所有情況，例如 <i>f</i>(4) = 8 × 4 = 32。圖像入面啲點冇連埋一條線，因為唔可以買 2.5 罐，呢點同後面講嘅 domain 有關。</div>
  </div>
 </section>
 
@@ -426,30 +426,30 @@ table.t{border-collapse:collapse;width:100%;font:17px var(--math)}
 
 <section class="band" id="dom">
  <div class="wrap">
-  <h2>定義域、上域、值域</h2>
+  <h2>Domain, Co-domain, Range</h2>
   <p class="one">汽水機一次最多賣 5 罐。</p>
   <div class="two vt">
    <div class="fig" id="sdw"><svg id="sd" role="img" aria-label="汽水機箭頭圖"></svg></div>
    <div class="d3">
-    <div><h3 class="cb">定義域（domain）</h3><p class="dval">{1, 2, 3, 4, 5}</p><button class="ex" data-ex="x-d1" aria-expanded="false"><b>＋</b><span>點解？</span></button><div class="exb" id="x-d1" hidden>定義域係自變量可以取嘅值。唔可以買半罐，亦唔可以多過 5 罐，所以罐數只可以係 1 至 5。</div></div>
-    <div><h3 class="cc">上域（co-domain）</h3><p class="dval">所有實數</p><button class="ex" data-ex="x-d2" aria-expanded="false"><b>＋</b><span>點解？</span></button><div class="exb" id="x-d2" hidden>上域係預先指定函數值所屬嘅範圍。總價一定係一個數，所以上域可以定為所有實數。</div></div>
-    <div><h3 class="cr">值域（range）</h3><p class="dval">{8, 16, 24, 32, 40}</p><button class="ex" data-ex="x-d3" aria-expanded="false"><b>＋</b><span>點解？</span></button><div class="exb" id="x-d3" hidden>值域係函數值實際取得嘅值。值域一定喺上域入面，但唔一定等於上域，例如 $12 就永遠唔會出現。</div></div>
+    <div><h3 class="cb">Domain</h3><p class="dval">{1, 2, 3, 4, 5}</p><button class="ex" data-ex="x-d1" aria-expanded="false"><b>＋</b><span>點解？</span></button><div class="exb" id="x-d1" hidden>Domain 係自變量可以取嘅值。唔可以買半罐，亦唔可以多過 5 罐，所以罐數只可以係 1 至 5。</div></div>
+    <div><h3 class="cc">Co-domain</h3><p class="dval">所有實數</p><button class="ex" data-ex="x-d2" aria-expanded="false"><b>＋</b><span>點解？</span></button><div class="exb" id="x-d2" hidden>Co-domain 係預先指定函數值所屬嘅範圍。總價一定係一個數，所以 co-domain 可以定為所有實數。</div></div>
+    <div><h3 class="cr">Range</h3><p class="dval">{8, 16, 24, 32, 40}</p><button class="ex" data-ex="x-d3" aria-expanded="false"><b>＋</b><span>點解？</span></button><div class="exb" id="x-d3" hidden>Range 係函數值實際取得嘅值。Range 一定喺 co-domain 入面，但唔一定等於 co-domain，例如 $12 就永遠唔會出現。</div></div>
    </div>
   </div>
-  <p class="banner">手機充電：0 ≤ <i>t</i> ≤ 80，定義域由現實情況決定</p>
+  <p class="banner">手機充電：0 ≤ <i>t</i> ≤ 80，domain 由現實情況決定</p>
   <button class="ex" data-ex="x-d4" aria-expanded="false"><b>＋</b><span>解說</span></button>
-  <div class="exb" id="x-d4" hidden>電量由 20% 開始，每分鐘充 1%，最多去到 100%，所以最多充 80 分鐘，即係 0 ≤ <i>t</i> ≤ 80。值域就係 20 ≤ 電量 ≤ 100。</div>
+  <div class="exb" id="x-d4" hidden>電量由 20% 開始，每分鐘充 1%，最多去到 100%，所以最多充 80 分鐘，即係 0 ≤ <i>t</i> ≤ 80。Range 就係 20 ≤ 電量 ≤ 100。</div>
   <p class="gop"><a class="go" href="#lab">去實驗室自己試 →</a></p>
  </div>
 </section>
 
 <section class="band" id="lab">
- <div class="wrap labh"><h2>函數實驗室</h2><p class="one">改係數、定義域同上域，睇吓圖像同值域點樣變。</p></div>
+ <div class="wrap labh"><h2>函數實驗室</h2><p class="one">改係數、domain 同 co-domain，睇吓圖像同 range 點樣變。</p></div>
  <div class="sum wrap" id="sum" aria-live="polite"></div>
  <div class="wrap lab">
   <div class="graph">
    <div class="fig" id="fig"><svg id="g" role="img" aria-label="函數的圖像"></svg></div>
-   <div class="legend"><span><i class="k kd"></i>定義域</span><span><i class="k kc"></i>上域</span><span><i class="k kr"></i>值域</span></div>
+   <div class="legend"><span><i class="k kd"></i>Domain</span><span><i class="k kc"></i>Co-domain</span><span><i class="k kr"></i>Range</span></div>
    <div class="trace"><label for="tx">拉動自變量 <i>x</i></label><input type="range" class="blue" id="tx" min="-5" max="5" step="0.1"><output id="to" for="tx"></output></div>
    <div class="vbtn"><button id="zin">放大</button><button id="zout">縮細</button><button id="zfit">重新置中</button></div>
   </div>
@@ -463,11 +463,11 @@ table.t{border-collapse:collapse;width:100%;font:17px var(--math)}
     <p class="hint" id="hint"></p>
    </div>
    <div class="panel">
-    <h3 class="cb">定義域（domain）</h3>
+    <h3 class="cb">Domain</h3>
     <div class="dr"><select id="loT" aria-label="左邊界"><option value="none">左邊無限延伸</option><option value="ge">x ≥</option><option value="gt">x &gt;</option></select><input type="number" id="lo" step="any" aria-label="左邊界數值"></div>
     <div class="dr"><select id="hiT" aria-label="右邊界"><option value="none">右邊無限延伸</option><option value="le">x ≤</option><option value="lt">x &lt;</option></select><input type="number" id="hi" step="any" aria-label="右邊界數值"></div>
     <label class="chk"><input type="checkbox" id="int"><span><i>x</i> 只取整數</span><small id="intn"></small></label>
-    <h3 class="cc gap"><label for="cod">上域（co-domain）</label></h3>
+    <h3 class="cc gap"><label for="cod">Co-domain</label></h3>
     <select id="cod"><option value="R">所有實數</option><option value="ge0">y ≥ 0</option><option value="gt0">y &gt; 0</option><option value="le0">y ≤ 0</option><option value="Z">所有整數</option></select>
    </div>
    <div class="panel">
@@ -479,9 +479,9 @@ table.t{border-collapse:collapse;width:100%;font:17px var(--math)}
  <div class="wrap vrow"><p class="verdict" id="vd"></p><button class="ex" data-ex="x-lab" aria-expanded="false"><b>＋</b><span>睇點解</span></button></div>
  <div class="wrap" id="x-lab" hidden><p class="vdx" id="vdx"></p>
  <div class="why">
-  <article class="card"><h3 class="cb">定義域（domain）</h3><div class="val" id="dv"></div><ul id="dw"></ul></article>
-  <article class="card"><h3 class="cc">上域（co-domain）</h3><div class="val" id="cv"></div><ul id="cw"></ul></article>
-  <article class="card"><h3 class="cr">值域（range）</h3><div class="val" id="rv"></div><ul id="rw"></ul><p class="tip">考試思路（圖解法）：先繪畫圖像草圖，再睇圖像最低同最高去到邊。二次函數記得睇埋頂點同定義域兩端。</p></article>
+  <article class="card"><h3 class="cb">Domain</h3><div class="val" id="dv"></div><ul id="dw"></ul></article>
+  <article class="card"><h3 class="cc">Co-domain</h3><div class="val" id="cv"></div><ul id="cw"></ul></article>
+  <article class="card"><h3 class="cr">Range</h3><div class="val" id="rv"></div><ul id="rw"></ul><p class="tip">考試思路（圖解法）：先繪畫圖像草圖，再睇圖像最低同最高去到邊。二次函數記得睇埋頂點同 domain 兩端。</p></article>
  </div>
  </div>
 </section>
@@ -506,7 +506,7 @@ table.t{border-collapse:collapse;width:100%;font:17px var(--math)}
   <h2>仲有好多其他函數</h2>
   <p class="one">線性函數同二次函數只係其中兩個。</p>
   <button class="ex" data-ex="x-more" aria-expanded="false"><b>＋</b><span>解說</span></button>
-  <div class="exb" id="x-more" hidden>下面呢啲函數之後會陸續學到。佢哋嘅定義域同值域唔一定係所有實數，原因都係同一個問題：邊啲 <i>x</i> 值計得到？計出嚟嘅函數值會落喺邊？</div>
+  <div class="exb" id="x-more" hidden>下面呢啲函數之後會陸續學到。佢哋嘅 domain 同 range 唔一定係所有實數，原因都係同一個問題：邊啲 <i>x</i> 值計得到？計出嚟嘅函數值會落喺邊？</div>
   <div class="gal" id="gal"></div>
  </div>
 </section>
@@ -639,20 +639,20 @@ const rangeTxt=R=>R.empty?'冇任何數':R.set?setTxt(R.set):ineq(R.mn,R.mnI,R.m
 const fA=x=>`${I('f')}(${fmt(x)})`;
 
 function domWhy(D){
- if(D.empty)return ['左邊界要細過右邊界。而家定義域入面一個數都冇，所以畫唔到任何嘢。'];
+ if(D.empty)return ['左邊界要細過右邊界。而家 domain 入面一個數都冇，所以畫唔到任何嘢。'];
  const L=[];
  if(!isFinite(D.lo)&&!isFinite(D.hi)){
   L.push(`線性函數同二次函數只用到加、減、乘，任何實數代入都計到，冇「計唔到」嘅 ${X}。`);
-  L.push(`所以冇特別限制嘅話，定義域就係<mark>所有實數</mark>，圖像向左右無限延伸。`);
+  L.push(`所以冇特別限制嘅話，domain 就係<mark>所有實數</mark>，圖像向左右無限延伸。`);
  }else{
-  L.push(S.note||`呢度限制咗 ${X} 嘅範圍。圖像只計定義域入面嗰段（藍色區域）；灰色虛線係條式「本來」嘅樣，但唔計。`);
+  L.push(S.note||`呢度限制咗 ${X} 嘅範圍。圖像只計 domain 入面嗰段（藍色區域）；灰色虛線係條式「本來」嘅樣，但唔計。`);
   L.push(`用 ≤ 或 ≥：包括端點（實心點 ●）；用 < 或 >：唔包括（空心點 ○）。`);
  }
- if(D.isInt)L.push(`剔咗「只取整數」：定義域入面得 ${D.ints.length} 個數，所以圖像係一粒粒點，唔係一條線。`);
+ if(D.isInt)L.push(`剔咗「只取整數」：Domain 入面得 ${D.ints.length} 個數，所以圖像係一粒粒點，唔係一條線。`);
  return L;
 }
 function codWhy(){
- const L=[`上域係預先指定函數值所屬嘅範圍。值域一定要喺上域入面，但唔使用晒上域嘅每個值。`];
+ const L=[`Co-domain 係預先指定函數值所屬嘅範圍。Range 一定要喺 co-domain 入面，但唔使用晒 co-domain 嘅每個值。`];
  L.push(S.cod==='R'?`呢度用所有實數：任何函數值都實喺入面，所以永遠冇問題。中學數學通常都係咁設定。`:`呢度揀咗 ${COD[S.cod].t}：要逐個函數值檢查，睇吓係咪全部符合。`);
  return L;
 }
@@ -663,41 +663,41 @@ function candLine(c){
  return `${side} 時，${FX} → ${c.y>0?'+∞（正無窮大）':'−∞（負無窮大）'}`;
 }
 function rangeWhy(D,R){
- if(D.empty)return ['定義域冇數，所以亦冇函數值。'];
+ if(D.empty)return ['Domain 冇數，所以亦冇函數值。'];
  const L=[];
  if(S.t==='q'&&near(S.a,0))L.push(`<b>留意：</b>${I('a')} = 0，${X}² 項消失咗，呢個其實已經變成線性函數。`);
  if(D.isInt){
   const sh=D.ints.length<=7?D.ints:D.ints.slice(0,3);
-  L.push(`${X} 只可以係定義域入面嗰 ${D.ints.length} 個整數，逐個代入：${sh.map(x=>`${fA(x)} = ${fmt(F(x))}`).join('，')}${D.ints.length>7?'，…':''}。`);
-  L.push(`將所有函數值收埋一齊，重複嘅只寫一次：值域 = <mark>${setTxt(R.set)}</mark>。`);
+  L.push(`${X} 只可以係 domain 入面嗰 ${D.ints.length} 個整數，逐個代入：${sh.map(x=>`${fA(x)} = ${fmt(F(x))}`).join('，')}${D.ints.length>7?'，…':''}。`);
+  L.push(`將所有函數值收埋一齊，重複嘅只寫一次：Range = <mark>${setTxt(R.set)}</mark>。`);
   return L;
  }
- if(R.pt){L.push(`定義域得 ${X} = ${fmt(D.lo)} 一個數，所以函數值都得一個：${fA(D.lo)} = ${fmt(R.set[0])}。`);return L}
- if(R.cons){L.push(`${FX} 永遠等於 ${fmt(R.set[0])}，叫常值函數（constant function）。無論 ${X} 係咩，函數值都係 ${fmt(R.set[0])}，圖像係一條水平線。`);L.push(`所以值域只得一個值：<mark>${setTxt(R.set)}</mark>。`);return L}
+ if(R.pt){L.push(`Domain 得 ${X} = ${fmt(D.lo)} 一個數，所以函數值都得一個：${fA(D.lo)} = ${fmt(R.set[0])}。`);return L}
+ if(R.cons){L.push(`${FX} 永遠等於 ${fmt(R.set[0])}，叫常值函數（constant function）。無論 ${X} 係咩，函數值都係 ${fmt(R.set[0])}，圖像係一條水平線。`);L.push(`所以 range 只得一個值：<mark>${setTxt(R.set)}</mark>。`);return L}
  const C=R.C.filter(c=>c.k!=='V');
  if(!R.q){
   L.push(R.s>0?`斜率係 ${fmt(R.s)}（> 0），係遞增函數：${X} 遞增，${FX} 隨之遞增。`:`斜率係 ${fmt(R.s)}（< 0），係遞減函數：${X} 遞增，${FX} 隨之遞減。`);
-  if(!isFinite(D.lo)&&!isFinite(D.hi)){L.push(`${X} 可以係任何實數，直線向上、向下都無限延伸。任何 ${Y} 值都搵到一個 ${X} 令 ${FX} = ${Y}，例如解 ${FX} = 10 得 ${X} = ${fmt((10-(S.t==='q'?S.c:S.b))/R.s)}。`);L.push(`⇒ 值域：<mark>所有實數</mark>`);return L}
-  L.push('所以最小值同最大值一定喺定義域嘅兩端：');
+  if(!isFinite(D.lo)&&!isFinite(D.hi)){L.push(`${X} 可以係任何實數，直線向上、向下都無限延伸。任何 ${Y} 值都搵到一個 ${X} 令 ${FX} = ${Y}，例如解 ${FX} = 10 得 ${X} = ${fmt((10-(S.t==='q'?S.c:S.b))/R.s)}。`);L.push(`⇒ Range：<mark>所有實數</mark>`);return L}
+  L.push('所以最小值同最大值一定喺 domain 嘅兩端：');
  }else{
   L.push(`配方法（completing the square）：${FX} = ${vform(S.a,R.h,R.k)}，頂點係 (${fmt(R.h)}, ${fmt(R.k)})。`);
   L.push(S.a>0?`平方數 ≥ 0，而 ${X}² 項係數 ${I('a')} > 0，所以圖像開口向上，頂點係最低點，${FX} 有<b>極小值</b> ${fmt(R.k)}。`:`平方數 ≥ 0，而 ${X}² 項係數 ${I('a')} < 0，所以圖像開口向下，頂點係最高點，${FX} 有<b>極大值</b> ${fmt(R.k)}。`);
   if(!isFinite(D.lo)&&!isFinite(D.hi)){
    L.push(S.a>0?`${X} 可以係任何實數，所以 ${FX} 最小係 ${fmt(R.k)}（當 ${X} = ${fmt(R.h)}），向上就冇上限。`:`${X} 可以係任何實數，所以 ${FX} 最大係 ${fmt(R.k)}（當 ${X} = ${fmt(R.h)}），向下就冇下限。`);
-   L.push(`⇒ 值域：<mark>${rangeTxt(R)}</mark>`);
+   L.push(`⇒ Range：<mark>${rangeTxt(R)}</mark>`);
    return L;
   }
-  L.push('定義域有限制，要比較幾個「候選」：');
-  L.push(R.C.some(c=>c.k==='V')?`<span class="cand">頂點 ${X} = ${fmt(R.h)} 喺定義域入面：${fA(R.h)} = ${fmt(R.k)}</span>`:`<span class="cand">頂點 ${X} = ${fmt(R.h)} <b>唔喺</b>定義域入面（或者喺端點），所以由端點決定</span>`);
+  L.push('Domain 有限制，要比較幾個「候選」：');
+  L.push(R.C.some(c=>c.k==='V')?`<span class="cand">頂點 ${X} = ${fmt(R.h)} 喺 domain 入面：${fA(R.h)} = ${fmt(R.k)}</span>`:`<span class="cand">頂點 ${X} = ${fmt(R.h)} <b>唔喺</b> domain 入面（或者喺端點），所以由端點決定</span>`);
  }
  const out=L.map(t=>t);
  const subs=C.map(c=>`<span class="cand">${candLine(c)}</span>`);
  out.push(...subs);
- let end=`⇒ ${isFinite(R.mn)?`最低 ${fmt(R.mn)}`:'冇下限'}，${isFinite(R.mx)?`最高 ${fmt(R.mx)}`:'冇上限'}，值域：<mark>${rangeTxt(R)}</mark>`;
+ let end=`⇒ ${isFinite(R.mn)?`最低 ${fmt(R.mn)}`:'冇下限'}，${isFinite(R.mx)?`最高 ${fmt(R.mx)}`:'冇上限'}，range：<mark>${rangeTxt(R)}</mark>`;
  const miss=[];
  if(isFinite(R.mn)&&!R.mnI)miss.push(fmt(R.mn));
  if(isFinite(R.mx)&&!R.mxI)miss.push(fmt(R.mx));
- if(miss.length)end+=`。${miss.join(' 同 ')} 攞唔到，因為對應嘅端點唔包括喺定義域入面，所以用 &lt;`;
+ if(miss.length)end+=`。${miss.join(' 同 ')} 攞唔到，因為對應嘅端點唔包括喺 domain 入面，所以用 &lt;`;
  out.push(end);
  return out;
 }
@@ -789,7 +789,7 @@ function drawLab(){
    }
   }else{
    let lx=qx+8,an='start';if(lx>L+pw-120){lx=qx-8;an='end'}
-   o+=`<line x1="${qx}" y1="${T}" x2="${qx}" y2="${T+ph}" stroke="var(--mute)" stroke-width="1.6" stroke-dasharray="3 4"/><text class="lb" x="${lx}" y="${T+20}" text-anchor="${an}" style="fill:var(--mute)">x = ${fmt(t)} 唔喺定義域內</text>`;
+   o+=`<line x1="${qx}" y1="${T}" x2="${qx}" y2="${T+ph}" stroke="var(--mute)" stroke-width="1.6" stroke-dasharray="3 4"/><text class="lb" x="${lx}" y="${T+20}" text-anchor="${an}" style="fill:var(--mute)">x = ${fmt(t)} 唔喺 domain 內</text>`;
   }
  }
  g.innerHTML=o;
@@ -798,7 +798,7 @@ const lro=new ResizeObserver(drawLab);lro.observe(g);
 
 function traceTxt(){
  const D=dom(),t=S.tx;
- $('#to').innerHTML=inDom(D,t)?`當 ${X} = ${fmt(t)}，函數值 ${fA(t)} = ${fmt(F(t))}`:`${X} = ${fmt(t)} <span>唔喺定義域入面，所以冇函數值：${fA(t)} 無定義。</span>`;
+ $('#to').innerHTML=inDom(D,t)?`當 ${X} = ${fmt(t)}，函數值 ${fA(t)} = ${fmt(F(t))}`:`${X} = ${fmt(t)} <span>唔喺 domain 入面，所以冇函數值：${fA(t)} 無定義。</span>`;
 }
 function setTxRange(){
  const D=dom(),r=$('#tx');
@@ -837,15 +837,15 @@ function inView(){
 }
 function update(){
  const D=dom(),R=range(D),ok=valid(R);
- $('#sum').innerHTML=`<span class="f">${FX} = ${poly()}</span><span><b class="cb">定義域</b>${domTxt(D)}</span><span><b class="cc">上域</b>${COD[S.cod].t}</span><span><b class="cr">值域</b>${rangeTxt(R)}</span>`;
+ $('#sum').innerHTML=`<span class="f">${FX} = ${poly()}</span><span><b class="cb">Domain</b>${domTxt(D)}</span><span><b class="cc">Co-domain</b>${COD[S.cod].t}</span><span><b class="cr">Range</b>${rangeTxt(R)}</span>`;
  $('#dv').innerHTML=domTxt(D);$('#cv').innerHTML=COD[S.cod].t;$('#rv').innerHTML=rangeTxt(R);
  $('#dw').innerHTML=domWhy(D).map(t=>`<li>${t}</li>`).join('');
  $('#cw').innerHTML=codWhy().map(t=>`<li>${t}</li>`).join('');
  $('#rw').innerHTML=rangeWhy(D,R).map(t=>t.startsWith('<span class="cand">')?`<li class="sub">${t}</li>`:`<li>${t}</li>`).join('');
  const vd=$('#vd'),vx=$('#vdx');
- if(D.empty){vd.className='verdict bad';vd.innerHTML='✗ 定義域係空嘅';vx.innerHTML='請調整左右邊界：左邊界要細過右邊界。'}
- else if(ok){const sp=spare(R);vd.className='verdict ok';vd.innerHTML='✓ 值域喺上域入面';vx.innerHTML='值域入面每個值都喺上域入面，所以呢個函數定義得冇問題。'+(sp!==undefined?` 留意上域入面嘅 ${fmt(sp)} 冇任何 ${X} 值對應：值域可以細過上域。`:' 而家值域剛好等於上域。')}
- else{const bx=badX(D);vd.className='verdict bad';vd.innerHTML=bx!==undefined?`✗ ${fA(bx)} = ${fmt(F(bx))}，唔喺上域入面`:'✗ 有函數值唔喺上域入面';vx.innerHTML=`有函數值唔喺上域（${COD[S.cod].t}）入面，所以呢個定義有問題。可以改大上域，或者收窄定義域。`}
+ if(D.empty){vd.className='verdict bad';vd.innerHTML='✗ Domain 係空嘅';vx.innerHTML='請調整左右邊界：左邊界要細過右邊界。'}
+ else if(ok){const sp=spare(R);vd.className='verdict ok';vd.innerHTML='✓ Range 喺 co-domain 入面';vx.innerHTML='Range 入面每個值都喺 co-domain 入面，所以呢個函數定義得冇問題。'+(sp!==undefined?` 留意 co-domain 入面嘅 ${fmt(sp)} 冇任何 ${X} 值對應：Range 可以細過 co-domain。`:' 而家 range 剛好等於 co-domain。')}
+ else{const bx=badX(D);vd.className='verdict bad';vd.innerHTML=bx!==undefined?`✗ ${fA(bx)} = ${fmt(F(bx))}，唔喺 co-domain 入面`:'✗ 有函數值唔喺 co-domain 入面';vx.innerHTML=`有函數值唔喺 co-domain（${COD[S.cod].t}）入面，所以呢個定義有問題。可以改大 co-domain，或者收窄 domain。`}
  traceTxt();drawLab();
 }
 
@@ -873,13 +873,13 @@ function goodTx(){
 }
 const PRE=[
  {n:`y = x² − 4x + 3`,p:{t:'q',a:1,b:-4,c:3}},
- {n:'拋波高度（物理）',p:{t:'q',a:-5,b:20,c:0,loT:'ge',lo:0,hiT:'le',hi:4,note:`${X} 係時間（秒），${FX} 係球嘅高度（米）。時間唔可以係負數，而 ${X} = 4 時球跌返落地，所以定義域係 0 ≤ ${X} ≤ 4。`}},
- {n:'°C 轉 °F（溫度）',p:{t:'l',a:1.8,b:32,loT:'ge',lo:-273,note:`${X} 係攝氏溫度，${FX} 係華氏溫度。冇溫度可以低過絕對零度（大約 −273 °C），所以定義域係 ${X} ≥ −273。`}},
+ {n:'拋波高度（物理）',p:{t:'q',a:-5,b:20,c:0,loT:'ge',lo:0,hiT:'le',hi:4,note:`${X} 係時間（秒），${FX} 係球嘅高度（米）。時間唔可以係負數，而 ${X} = 4 時球跌返落地，所以 domain 係 0 ≤ ${X} ≤ 4。`}},
+ {n:'°C 轉 °F（溫度）',p:{t:'l',a:1.8,b:32,loT:'ge',lo:-273,note:`${X} 係攝氏溫度，${FX} 係華氏溫度。冇溫度可以低過絕對零度（大約 −273 °C），所以 domain 係 ${X} ≥ −273。`}},
  {n:'y = 2x + 1',p:{t:'l',a:2,b:1}},
  {n:'常值函數 y = 3',p:{t:'l',a:0,b:3}},
- {n:'定義域只取整數',p:{t:'q',a:1,b:0,c:0,loT:'ge',lo:-3,hiT:'le',hi:3,int:true}},
+ {n:'Domain 只取整數',p:{t:'q',a:1,b:0,c:0,loT:'ge',lo:-3,hiT:'le',hi:3,int:true}},
  {n:'唔包括端點',p:{t:'q',a:1,b:0,c:0,loT:'gt',lo:-1,hiT:'lt',hi:2}},
- {n:'上域唔夠大',p:{t:'l',a:1,b:-3,cod:'ge0'}},
+ {n:'Co-domain 唔夠大',p:{t:'l',a:1,b:-3,cod:'ge0'}},
 ];
 function apply(p){
  Object.assign(S,{t:'q',a:1,b:0,c:0,loT:'none',lo:-2,hiT:'none',hi:3,int:false,cod:'R',note:''},p);
@@ -912,10 +912,10 @@ $('#mi').addEventListener('input',mach);mach();
 
 /* ---------- arrow diagrams ---------- */
 const AD=[
- {tab:`f(x) = 2x + 1`,t:`${FX} = 2${X} + 1`,X:[1,2,3,4],Y:[2,3,4,5,6,7,8,9],A:[[1,3],[2,5],[3,7],[4,9]],ok:1,n:`每個 ${X} 值都有<b>剛好一個</b>函數值，所以係函數。留意上域入面嘅 2、4、6、8 冇箭頭指住：佢哋喺上域，但唔喺值域。`},
+ {tab:`f(x) = 2x + 1`,t:`${FX} = 2${X} + 1`,X:[1,2,3,4],Y:[2,3,4,5,6,7,8,9],A:[[1,3],[2,5],[3,7],[4,9]],ok:1,n:`每個 ${X} 值都有<b>剛好一個</b>函數值，所以係函數。留意 co-domain 入面嘅 2、4、6、8 冇箭頭指住：佢哋喺 co-domain，但唔喺 range。`},
  {tab:`f(x) = x²`,t:`${FX} = ${X}²`,X:[-2,-1,0,1,2],Y:[0,1,2,3,4],A:[[-2,4],[-1,1],[0,0],[1,1],[2,4]],ok:1,n:`−2 同 2 都去 4，−1 同 1 都去 1。<b>多對一（many-to-one）係冇問題嘅</b>，所以仍然係函數。`},
  {tab:'平方等於 x 嘅數',t:`「平方等於 ${X} 嘅數」`,X:[1,4,9],Y:[-3,-2,-1,1,2,3],A:[[1,1],[1,-1],[4,2],[4,-2],[9,3],[9,-3]],ok:0,n:`4 同時指去 2 同 −2：<b>一對多（one-to-many）</b>，一個 ${X} 值有兩個對應值，所以唔係函數。如果規定只要正數嗰個（即係 √${X}），就會變返函數。`},
- {tab:`f(x) = 1 ÷ x`,t:`${FX} = 1 ÷ ${X}`,X:[-1,0,1,2],Y:[-1,0.5,1],A:[[-1,-1],[1,1],[2,.5]],ok:0,n:`0 冇箭頭：1 ÷ 0 無定義，<b>定義域入面有個 ${X} 值冇函數值</b>，所以唔係函數。將 0 由定義域剔走就搞掂。`},
+ {tab:`f(x) = 1 ÷ x`,t:`${FX} = 1 ÷ ${X}`,X:[-1,0,1,2],Y:[-1,0.5,1],A:[[-1,-1],[1,1],[2,.5]],ok:0,n:`0 冇箭頭：1 ÷ 0 無定義，<b>Domain 入面有個 ${X} 值冇函數值</b>，所以唔係函數。將 0 由 domain 剔走就搞掂。`},
 ];
 let adI=0;const adw=$('#adw'),ad=$('#ad');
 function arrows(adw,ad,e){
@@ -928,7 +928,7 @@ function arrows(adw,ad,e){
  const hit=new Set(e.A.map(p=>p[1]));
  let o=`<defs><marker id="mk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker><marker id="mr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--red)"/></marker></defs>`;
  o+=`<ellipse cx="${c1}" cy="${cy}" rx="${rx}" ry="${ry}" fill="var(--domc)" stroke="var(--blue)" stroke-width="1.5"/><ellipse cx="${c2}" cy="${cy}" rx="${rx}" ry="${ry}" fill="var(--bg)" stroke="var(--red)" stroke-width="1.5" stroke-opacity=".55"/>`;
- o+=`<text class="lb" x="${c1}" y="24" text-anchor="middle" style="fill:var(--blue)">${e.lx||'定義域'}</text><text class="lb" x="${c2}" y="24" text-anchor="middle" style="fill:var(--red)">${e.ly||'上域'}</text>`;
+ o+=`<text class="lb" x="${c1}" y="24" text-anchor="middle" style="fill:var(--blue)">${e.lx||'Domain'}</text><text class="lb" x="${c2}" y="24" text-anchor="middle" style="fill:var(--red)">${e.ly||'Co-domain'}</text>`;
  for(const [a,b] of e.A){const y1=pos(e.X,a),y2=pos(e.Y,b),bad=!e.ok&&cnt.get(a)>1,m=(c1+c2)/2;o+=`<path d="M${c1+16} ${y1}C${m} ${y1} ${m} ${y2} ${c2-24} ${y2}" fill="none" stroke="var(--${bad?'red':'ink'})" stroke-width="${bad?2.4:1.6}" marker-end="url(#${bad?'mr':'mk'})"/>`}
  for(const v of e.X){const y=pos(e.X,v),none=!cnt.has(v);o+=`<circle cx="${c1+10}" cy="${y}" r="4.5" fill="${none?'var(--bg)':'var(--blue)'}" stroke="${none?'var(--red)':'var(--blue)'}" stroke-width="2"/><text class="lm" x="${c1-4}" y="${y+5}" text-anchor="end" style="fill:${none?'var(--red)':'var(--ink)'}">${fmt(v)}</text>`;if(none)o+=`<text class="lb" x="${c1+22}" y="${y+5}" style="fill:var(--red)">冇對應值</text>`}
  for(const v of e.Y){const y=pos(e.Y,v),h=hit.has(v);o+=`<circle cx="${c2-14}" cy="${y}" r="4.5" fill="${h?'var(--red)':'var(--bg)'}" stroke="${h?'var(--red)':'var(--mute)'}" stroke-width="2"/><text class="lm" x="${c2}" y="${y+5}" style="fill:${h?'var(--ink)':'var(--mute)'}">${fmt(v)}</text>`}
@@ -937,7 +937,7 @@ function arrows(adw,ad,e){
 const drawAD=()=>arrows(adw,ad,AD[adI]);
 function adText(){
  const e=AD[adI],rg=[...new Set(e.A.map(p=>p[1]))].sort((a,b)=>a-b);
- $('#adx').innerHTML=`<p class="sets">${e.t}</p><p><span class="badge ${e.ok?'ok':'bad'}">${e.ok?'✓ 係函數':'✗ 唔係函數'}</span></p><button class="ex" data-ex="x-ad" aria-expanded="false"><b>＋</b><span>解說</span></button><div class="exb" id="x-ad" hidden><p>${e.n}</p>`+(e.ok?`<p class="sets"><b class="cb">定義域</b> {${e.X.map(fmt).join(', ')}}<br><b class="cc">上域</b> {${e.Y.map(fmt).join(', ')}}<br><b class="cr">值域</b> {${rg.map(fmt).join(', ')}}</p>`:'')+'</div>';
+ $('#adx').innerHTML=`<p class="sets">${e.t}</p><p><span class="badge ${e.ok?'ok':'bad'}">${e.ok?'✓ 係函數':'✗ 唔係函數'}</span></p><button class="ex" data-ex="x-ad" aria-expanded="false"><b>＋</b><span>解說</span></button><div class="exb" id="x-ad" hidden><p>${e.n}</p>`+(e.ok?`<p class="sets"><b class="cb">Domain</b> {${e.X.map(fmt).join(', ')}}<br><b class="cc">Co-domain</b> {${e.Y.map(fmt).join(', ')}}<br><b class="cr">Range</b> {${rg.map(fmt).join(', ')}}</p>`:'')+'</div>';
  if(ALL)syncAll();
  document.querySelectorAll('#adt button').forEach((b,i)=>b.setAttribute('aria-pressed',i===adI));
 }
@@ -967,7 +967,7 @@ function drawVLT(){
  for(const y of ys){const [a,b]=P(vX,y);o+=`<circle cx="${a}" cy="${b}" r="8" fill="${col}" stroke="var(--bg)" stroke-width="3"/>`}
  vs.innerHTML=o;
  const n=ys.length;
- const pos=n===0?`${X} = ${fmt(vX)}：條線冇同圖像相交（呢個 ${X} 唔喺定義域入面），唔影響結論。`:n===1?`${X} = ${fmt(vX)}：相交一次，${Y} = ${fmt(ys[0])}。`:`${X} = ${fmt(vX)}：相交兩次，${Y} = ${fmt(ys[0])} 同 ${fmt(ys[1])}。一個 ${X} 值有兩個 ${Y} 值！`;
+ const pos=n===0?`${X} = ${fmt(vX)}：條線冇同圖像相交（呢個 ${X} 唔喺 domain 入面），唔影響結論。`:n===1?`${X} = ${fmt(vX)}：相交一次，${Y} = ${fmt(ys[0])}。`:`${X} = ${fmt(vX)}：相交兩次，${Y} = ${fmt(ys[0])} 同 ${fmt(ys[1])}。一個 ${X} 值有兩個 ${Y} 值！`;
  $('#vr').innerHTML=pos+'<br>'+(C.ok?'整個圖像：任何位置嘅垂直線都最多同圖像相交一次 → <b>係函數</b>。':'整個圖像：搵到同圖像相交兩次嘅垂直線 → <b>唔係函數</b>。');
 }
 $('#vtt').innerHTML=VC.map((c,i)=>`<button data-i="${i}">${c.n}</button>`).join('');
@@ -982,13 +982,13 @@ const vro=new ResizeObserver(drawVLT);vro.observe(vw);
 const A=Infinity;
 const GAL=[
  {zh:'三次函數',en:'cubic function',fe:`${Y} = ${X}³ − 3${X}`,f:x=>x**3-3*x,xr:[-2.8,2.8],yr:[-4,4],dS:[[-A,A,'a','a']],rS:[[-A,A,'a','a']],d:'所有實數',r:'所有實數',w:`有升有跌，但兩邊最終都無限延伸，所以任何 ${Y} 值都取得到。`,l:'線性函數係一次、二次函數係二次、呢個係三次，佢哋都屬於多項式（polynomial）家族。'},
- {zh:'反變的圖像',en:'inverse variation',fe:`${Y} = 1 ÷ ${X}`,f:x=>1/x,gap:0,xr:[-4,4],yr:[-4,4],dS:[[-A,0,'a','o'],[0,A,'o','a']],rS:[[-A,0,'a','o'],[0,A,'o','a']],d:`${X} ≠ 0`,r:`${Y} ≠ 0`,w:'唔可以除以 0，所以 0 要由定義域剔走；1 除以任何數都唔會等於 0。',l:'「變分」入面嘅反變；物理嘅 Boyle\'s law：p = k ÷ V。'},
+ {zh:'反變的圖像',en:'inverse variation',fe:`${Y} = 1 ÷ ${X}`,f:x=>1/x,gap:0,xr:[-4,4],yr:[-4,4],dS:[[-A,0,'a','o'],[0,A,'o','a']],rS:[[-A,0,'a','o'],[0,A,'o','a']],d:`${X} ≠ 0`,r:`${Y} ≠ 0`,w:'唔可以除以 0，所以 0 要由 domain 剔走；1 除以任何數都唔會等於 0。',l:'「變分」入面嘅反變；物理嘅 Boyle\'s law：p = k ÷ V。'},
  {zh:'平方根',en:'square root',fe:`${Y} = √${X}`,f:Math.sqrt,xr:[-2,7],yr:[-1,3.2],dS:[[0,A,'c','a']],rS:[[0,A,'c','a']],d:`${X} ≥ 0`,r:`${Y} ≥ 0`,w:'負數冇實數平方根；√ 符號亦規定答案唔係負數。',l:'根式（surds），同埋由面積計返邊長嘅幾何問題。'},
  {zh:'指數函數',en:'exponential function',fe:`${Y} = 2<sup>${X}</sup>`,f:x=>2**x,xr:[-4,3.3],yr:[-1,8],dS:[[-A,A,'a','a']],rS:[[0,A,'o','a']],d:'所有實數',r:`${Y} > 0`,w:'2 嘅任何次方都係正數。圖像愈向左愈貼近 x 軸，但永遠唔會相交。',l:'「指數函數與對數函數」；細菌繁殖、複利息、放射性衰變。'},
  {zh:'對數函數',en:'logarithmic function',fe:`${Y} = log ${X}`,f:Math.log10,xr:[-1.5,10],yr:[-2,1.5],dS:[[0,A,'o','a']],rS:[[-A,A,'a','a']],d:`${X} > 0`,r:'所有實數',w:'log 只接受正數；但計出嚟可以係任何實數。',l:'「指數函數與對數函數」；化學嘅 pH = −log[H⁺]、地震黎克特制。'},
  {zh:'三角函數',en:'trigonometric function',fe:`${Y} = sin ${X}°`,f:x=>Math.sin(x*Math.PI/180),xr:[-360,360],yr:[-1.8,1.8],dS:[[-A,A,'a','a']],rS:[[-1,1,'c','c']],d:'所有實數',r:`−1 ≤ ${Y} ≤ 1`,w:`sin ${X}° 喺 −1 同 1 之間不停重複，好似波浪咁。`,l:'三角函數嘅圖像；聲波、水波、交流電。'},
 ];
-$('#gal').innerHTML=GAL.map((G,i)=>`<article class="gc"><div class="fig"><svg data-g="${i}" role="img" aria-label="${G.zh}"></svg></div><div class="in"><h3>${G.zh} <span>${G.en}</span></h3><p class="fe">${G.fe}</p><dl><dt class="cb">定義域</dt><dd>${G.d}</dd><dt class="cr">值域</dt><dd>${G.r}</dd></dl><button class="ex" data-ex="x-g${i}" aria-expanded="false"><b>＋</b><span>點解？</span></button><div class="exb" id="x-g${i}" hidden><p>${G.w}</p><p class="later">之後會見到：${G.l}</p></div></div></article>`).join('');
+$('#gal').innerHTML=GAL.map((G,i)=>`<article class="gc"><div class="fig"><svg data-g="${i}" role="img" aria-label="${G.zh}"></svg></div><div class="in"><h3>${G.zh} <span>${G.en}</span></h3><p class="fe">${G.fe}</p><dl><dt class="cb">Domain</dt><dd>${G.d}</dd><dt class="cr">Range</dt><dd>${G.r}</dd></dl><button class="ex" data-ex="x-g${i}" aria-expanded="false"><b>＋</b><span>點解？</span></button><div class="exb" id="x-g${i}" hidden><p>${G.w}</p><p class="later">之後會見到：${G.l}</p></div></div></article>`).join('');
 function drawMini(svg){
  const G=GAL[+svg.dataset.g],W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
  const [a,b]=G.xr,[c,d]=G.yr,m=12,px=x=>m+(x-a)/(b-a)*(W-2*m),py=y=>m+(d-y)/(d-c)*(H-2*m),ox=px(0),oy=py(0);
@@ -1014,12 +1014,12 @@ document.querySelectorAll('#gal svg').forEach(s=>gro.observe(s));
 
 /* ---------- quiz ---------- */
 const QZ=[
- {q:`${FX} = ${X}² + 2，定義域係所有實數。值域係？`,o:['所有實數',`${Y} ≥ 2`,`${Y} ≥ 0`,`${Y} > 2`],a:1,e:`${X}² ≥ 0，所以 ${X}² + 2 ≥ 2；${X} = 0 時剛好等於 2，所以用「≥」。`,p:{t:'q',a:1,b:0,c:2}},
+ {q:`${FX} = ${X}² + 2，domain 係所有實數。Range 係？`,o:['所有實數',`${Y} ≥ 2`,`${Y} ≥ 0`,`${Y} > 2`],a:1,e:`${X}² ≥ 0，所以 ${X}² + 2 ≥ 2；${X} = 0 時剛好等於 2，所以用「≥」。`,p:{t:'q',a:1,b:0,c:2}},
  {q:'以下邊一個<b>唔係</b>函數？',o:['每個學生 → 佢嘅學號',`每個實數 ${X} → ${X}²`,`每個正數 ${X} → 平方等於 ${X} 嘅數`,`每個實數 ${X} → 3`],a:2,e:`例如 4 會對應 2 同 −2 兩個值（一對多）。D 係常值函數：每個 ${X} 都對應 3，仍然係函數。`},
- {q:`${FX} = 3${X} − 1，定義域係 0 ≤ ${X} ≤ 2。值域係？`,o:[`−1 ≤ ${Y} ≤ 5`,`0 ≤ ${Y} ≤ 2`,`−1 ≤ ${Y} ≤ 2`,'所有實數'],a:0,e:`斜率 3 > 0，係遞增函數，最小值同最大值喺兩端：${fA(0)} = −1，${fA(2)} = 5。`,p:{t:'l',a:3,b:-1,loT:'ge',lo:0,hiT:'le',hi:2}},
- {q:`${FX} = −(${X} − 1)² + 4，定義域係所有實數。值域係？`,o:[`${Y} ≤ 4`,`${Y} ≥ 4`,`${Y} ≤ 1`,`${Y} ≥ −4`],a:0,e:`−(${X} − 1)² ≤ 0，所以 ${FX} ≤ 4。開口向下，頂點 (1, 4) 係最高點，極大值係 4。`,p:{t:'q',a:-1,b:2,c:3}},
- {q:`${FX} = ${X}²，定義域係 −1 ≤ ${X} ≤ 3。值域係？`,o:[`1 ≤ ${Y} ≤ 9`,`0 ≤ ${Y} ≤ 9`,`−1 ≤ ${Y} ≤ 9`,`0 ≤ ${Y} ≤ 3`],a:1,e:`好多人只代兩端：${fA(-1)} = 1、${fA(3)} = 9，就揀咗 A。但頂點 ${X} = 0 喺定義域入面，${fA(0)} = 0 先係最小值。`,p:{t:'q',a:1,b:0,c:0,loT:'ge',lo:-1,hiT:'le',hi:3}},
- {q:`如果話 ${FX} = ${X} − 5，定義域係所有實數，上域係 ${Y} ≥ 0。咁樣定義得唔得？`,o:['得，冇問題',`唔得：${fA(1)} = −4 唔喺上域入面`,'得：值域可以大過上域','唔得：定義域唔可以係所有實數'],a:1,e:'每個函數值都一定要喺上域入面。值域可以細過上域，但唔可以超出上域。',p:{t:'l',a:1,b:-5,cod:'ge0'}},
+ {q:`${FX} = 3${X} − 1，domain 係 0 ≤ ${X} ≤ 2。Range 係？`,o:[`−1 ≤ ${Y} ≤ 5`,`0 ≤ ${Y} ≤ 2`,`−1 ≤ ${Y} ≤ 2`,'所有實數'],a:0,e:`斜率 3 > 0，係遞增函數，最小值同最大值喺兩端：${fA(0)} = −1，${fA(2)} = 5。`,p:{t:'l',a:3,b:-1,loT:'ge',lo:0,hiT:'le',hi:2}},
+ {q:`${FX} = −(${X} − 1)² + 4，domain 係所有實數。Range 係？`,o:[`${Y} ≤ 4`,`${Y} ≥ 4`,`${Y} ≤ 1`,`${Y} ≥ −4`],a:0,e:`−(${X} − 1)² ≤ 0，所以 ${FX} ≤ 4。開口向下，頂點 (1, 4) 係最高點，極大值係 4。`,p:{t:'q',a:-1,b:2,c:3}},
+ {q:`${FX} = ${X}²，domain 係 −1 ≤ ${X} ≤ 3。Range 係？`,o:[`1 ≤ ${Y} ≤ 9`,`0 ≤ ${Y} ≤ 9`,`−1 ≤ ${Y} ≤ 9`,`0 ≤ ${Y} ≤ 3`],a:1,e:`好多人只代兩端：${fA(-1)} = 1、${fA(3)} = 9，就揀咗 A。但頂點 ${X} = 0 喺 domain 入面，${fA(0)} = 0 先係最小值。`,p:{t:'q',a:1,b:0,c:0,loT:'ge',lo:-1,hiT:'le',hi:3}},
+ {q:`如果話 ${FX} = ${X} − 5，domain 係所有實數，co-domain 係 ${Y} ≥ 0。咁樣定義得唔得？`,o:['得，冇問題',`唔得：${fA(1)} = −4 唔喺 co-domain 入面`,'得：Range 可以大過 co-domain','唔得：Domain 唔可以係所有實數'],a:1,e:'每個函數值都一定要喺 co-domain 入面。Range 可以細過 co-domain，但唔可以超出 co-domain。',p:{t:'l',a:1,b:-5,cod:'ge0'}},
 ];
 const ans=[];
 function drawQZ(){
@@ -1085,7 +1085,7 @@ $('#pk').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b
 drawPK();
 
 /* ---------- soda arrow diagram ---------- */
-const SODA={X:[1,2,3,4,5],Y:[4,8,12,16,20,24,28,32,36,40],A:[[1,8],[2,16],[3,24],[4,32],[5,40]],ok:1,lx:'定義域（罐數）',ly:'上域（只畫出部分）'};
+const SODA={X:[1,2,3,4,5],Y:[4,8,12,16,20,24,28,32,36,40],A:[[1,8],[2,16],[3,24],[4,32],[5,40]],ok:1,lx:'Domain（罐數）',ly:'Co-domain（只畫出部分）'};
 const sdw=$('#sdw'),sd=$('#sd');
 const sro=new ResizeObserver(()=>arrows(sdw,sd,SODA));sro.observe(sdw);
 
