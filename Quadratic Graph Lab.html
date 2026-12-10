@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Quadratic Graph Lab</title>
+<meta name="claude:search" content="A simple iPad lab for exploring the graph of y = ax² + bx + c. Students drag sliders for a, b and c, switch on the vertex, axis of symmetry and intercepts, and keep a copy of a curve to compare before and after. Clean graph-paper look with high-contrast colours.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm lab bench, nothing to win, everything to try
+   IDEA: a sheet of graph paper with three dials beside it
+   PICTURE: the live graph, as large as the screen allows
+   COLOUR and TYPE: white paper, vermilion curve, strong blue axis, teal/orange intercepts; Nunito + Times for maths
+   LAYOUT: graph left, controls right; stacks in portrait */
+:root{color-scheme:light dark;--bg:light-dark(#eef2f7,#0c1322);--panel:light-dark(#fff,#16213a);--ink:light-dark(#14213d,#e8eefc);--muted:light-dark(#5b6782,#9aa7c4);--paper:light-dark(#fff,#0f1a30);--grid:light-dark(#eef2f7,#1a2540);--grid2:light-dark(#d5dce8,#26355a);--line:light-dark(#d9e0ec,#2a3858);--curve:#e4572e;--axis:light-dark(#0a5bd6,#6aaeff);--teal:light-dark(#0f8a7e,#2fd1c0);--xint:light-dark(#c26f00,#ffb340);--ghost:light-dark(#6b7280,#9aa7c4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:48px;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:3px solid #f2a516;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{display:grid;grid-template-columns:auto minmax(340px,480px);justify-content:center;gap:20px;padding:16px max(2vw,12px)}
+.left{width:min(calc(100dvh - 120px),calc(100vw - 400px));display:flex;flex-direction:column;gap:10px}
+h1{font:800 22px Nunito;margin:0}
+.eq{background:var(--panel);border-radius:14px;padding:4px 16px;text-align:center;font:34px 'Times New Roman',serif;white-space:nowrap;overflow-x:auto;box-shadow:0 2px 0 var(--line)}
+.fig{position:relative;width:100%;aspect-ratio:1;border-radius:16px;overflow:hidden;background:var(--paper);box-shadow:0 2px 0 var(--line)}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%}
+.warn{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:#d2384a;color:#fff;font-weight:800;padding:6px 16px;border-radius:99px;display:none;white-space:nowrap;font-size:16px}
+.side{display:flex;flex-direction:column;gap:14px;align-self:start}
+.card{background:var(--panel);border-radius:16px;padding:16px 18px;box-shadow:0 2px 0 var(--line)}
+.card h2{font:800 15px Nunito;color:var(--muted);margin:0 0 6px}
+.sl{display:grid;grid-template-columns:30px 50px minmax(0,1fr) 50px 54px;align-items:center;gap:8px;margin:6px 0}
+.sl .nm{font:italic 700 30px 'Times New Roman',serif;text-align:center}
+.sl button{background:var(--bg);color:var(--ink);font-size:26px;font-weight:800}
+.sl .val{font:800 22px Nunito;text-align:right}
+input[type=range]{width:100%;height:48px;accent-color:var(--curve)}
+.sl[data-k=b] input{accent-color:var(--axis)}.sl[data-k=c] input{accent-color:var(--teal)}
+.tg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tg button{background:var(--bg);color:var(--ink);font-weight:800;font-size:16px;text-align:left;padding:0 12px;display:flex;align-items:center;gap:10px;border:2px solid transparent}
+.tg button[aria-pressed=true]{border-color:var(--ink);background:var(--panel)}
+.tg i{width:22px;height:0;flex:none;border-top:4px solid}.tg i.d{width:14px;height:14px;border:0;border-radius:50%}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row button{flex:1;background:var(--bg);color:var(--ink);font-weight:800;font-size:16px;padding:0 12px}
+.info{font-size:17px;line-height:1.8}.info b{font-family:'Times New Roman',serif;font-size:19px}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;font-size:.9em;margin:0 .1em}.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 .2em}
+@media (max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.left{width:min(100%,58vh);margin:0 auto}}
+</style>
+<main class="wrap">
+  <section class="left">
+    <h1>Quadratic Graph Lab</h1>
+    <div class="eq" id="eq"></div>
+    <div class="fig"><canvas id="cv"></canvas><div class="warn" id="warn">a = 0 → a straight line, not a parabola</div></div>
+  </section>
+  <section class="side">
+    <div class="card"><h2>Change a, b and c</h2><div id="sliders"></div>
+      <div class="row" style="margin-top:8px"><button id="keep">Keep this curve</button><button id="clear">Clear kept curves</button><button id="reset">Reset</button></div></div>
+    <div class="card"><h2>Show on the graph</h2><div class="tg" id="tg"></div></div>
+    <div class="card info" id="info"></div>
+  </section>
+</main>
+<span id="probe" style="display:none"></span>
+<script>
+{
+const $=id=>document.getElementById(id);
+const RNG={a:[-5,5,.1],b:[-10,10,.5],c:[-10,10,.5]};
+const P={a:1,b:0,c:0},KEPT=[];
+const SH={v:true,ax:false,y:false,x:false};
+const TG=[['v','Vertex','d','var(--curve)'],['ax','Axis of symmetry','','var(--axis)'],['y','y-intercept','d','var(--teal)'],['x','x-intercepts','d','var(--xint)']];
+const f=v=>{let r=Math.round(v*100)/100;if(Object.is(r,-0))r=0;return(r<0?'−':'')+Math.abs(r)};
+const eqv=(a,b)=>Math.abs(a-b)<1e-9;
+const FR=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+function term(k,v,first){if(eqv(k,0))return'';const m=Math.abs(k),co=(eqv(m,1)&&v)?'':f(m);return(first?(k<0?'−':''):(k<0?' − ':' + '))+co+v}
+function eqn({a,b,c}){let s='',first=true;for(const[k,v]of[[a,'<i>x</i>²'],[b,'<i>x</i>'],[c,'']]){const t=term(k,v,first);if(t){s+=t;first=false}}return'<i>y</i> = '+(s||'0')}
+
+$('sliders').innerHTML=['a','b','c'].map(k=>`<div class="sl" data-k="${k}"><span class="nm">${k}</span><button data-d="-1" aria-label="decrease ${k}">−</button><input type="range" min="${RNG[k][0]}" max="${RNG[k][1]}" step="${RNG[k][2]}" aria-label="${k}"><button data-d="1" aria-label="increase ${k}">+</button><span class="val"></span></div>`).join('');
+$('tg').innerHTML=TG.map(([k,n,cl,col])=>`<button data-t="${k}" aria-pressed="${SH[k]}"><i class="${cl}" style="${cl?'background':'border-top-color'}:${col}${cl?'':';border-top-style:dashed'}"></i>${n}</button>`).join('');
+
+function setK(k,v){const[lo,hi,st]=RNG[k];P[k]=Math.round(Math.min(hi,Math.max(lo,Math.round(v/st)*st))*100)/100;update()}
+document.querySelectorAll('.sl').forEach(r=>{const k=r.dataset.k;r.querySelector('input').addEventListener('input',e=>setK(k,+e.target.value));
+ r.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>setK(k,P[k]+(+b.dataset.d)*RNG[k][2])))});
+document.querySelectorAll('#tg button').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.t;SH[k]=!SH[k];b.setAttribute('aria-pressed',SH[k]);update()}));
+$('keep').addEventListener('click',()=>{KEPT.push({...P});if(KEPT.length>4)KEPT.shift();update()});
+$('clear').addEventListener('click',()=>{KEPT.length=0;update()});
+$('reset').addEventListener('click',()=>{Object.assign(P,{a:1,b:0,c:0});KEPT.length=0;update()});
+
+function update(){
+ document.querySelectorAll('.sl').forEach(r=>{const k=r.dataset.k;r.querySelector('input').value=P[k];r.querySelector('.val').textContent=f(P[k])});
+ $('eq').innerHTML=eqn(P);$('warn').style.display=eqv(P.a,0)?'block':'none';
+ const {a,b,c}=P;let h='';
+ if(eqv(a,0))h='<div>a = 0: this is not a quadratic function.</div>';
+ else{const hx=-b/(2*a),k=c-b*b/(4*a),D=b*b-4*a*c;
+  h+=`<div>Direction of opening: <strong>${a>0?'upwards':'downwards'}</strong></div>`;
+  if(SH.v)h+=`<div>Vertex: <strong>(${f(hx)}, ${f(k)})</strong> · y has a <strong>${a>0?'minimum':'maximum'}</strong> value</div>`;
+  if(SH.ax)h+=`<div>Axis of symmetry: <b>x = ${FR('−b','2a')} = ${FR(f(-b),f(2*a))} = ${f(hx)}</b></div>`;
+  if(SH.y)h+=`<div>y-intercept: <strong>(0, ${f(c)})</strong></div>`;
+  if(SH.x)h+=`<div>Δ = ${f(D)}: <strong>${D>1e-9?'2 x-intercepts':Math.abs(D)<1e-9?'1 x-intercept':'no x-intercepts'}</strong></div>`}
+ $('info').innerHTML=h;draw()}
+
+function draw(){
+ const cv=$('cv'),W=cv.clientWidth,H=cv.clientHeight;if(!W)return;const d=devicePixelRatio||1;
+ if(cv.width!==Math.round(W*d)){cv.width=W*d;cv.height=H*d}const x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);
+ const pr=$('probe'),C=n=>{pr.style.color='var('+n+')';return getComputedStyle(pr).color};
+ const R=10,X=v=>(v+R)/(2*R)*W,Y=v=>H-(v+R)/(2*R)*H;
+ x.fillStyle=C('--paper');x.fillRect(0,0,W,H);
+ for(let i=-R;i<=R;i++){x.strokeStyle=i%5?C('--grid'):C('--grid2');x.lineWidth=1;x.beginPath();x.moveTo(X(i),0);x.lineTo(X(i),H);x.moveTo(0,Y(i));x.lineTo(W,Y(i));x.stroke()}
+ x.strokeStyle=C('--ink');x.lineWidth=1.6;x.beginPath();x.moveTo(X(0),0);x.lineTo(X(0),H);x.moveTo(0,Y(0));x.lineTo(W,Y(0));x.stroke();
+ x.fillStyle=C('--muted');x.font='600 12px Nunito';x.textAlign='center';
+ for(let i=-R+2;i<R;i+=2)if(i){x.fillText(i,X(i),Y(0)+15);x.textAlign='right';x.fillText(i,X(0)-5,Y(i)+4);x.textAlign='center'}
+ x.font='italic 700 18px Times New Roman';x.fillStyle=C('--ink');x.fillText('x',W-10,Y(0)-8);x.fillText('y',X(0)+12,15);
+ const plot=(F,col,w,dash)=>{x.strokeStyle=col;x.lineWidth=w;x.setLineDash(dash||[]);x.lineCap='round';x.beginPath();
+  for(let px=0;px<=W;px+=2){const xv=-R+2*R*px/W,yv=Math.max(-1e3,Math.min(1e3,F(xv)));px?x.lineTo(px,Y(yv)):x.moveTo(px,Y(yv))}x.stroke();x.setLineDash([])};
+ const LQ=[],AN=[];
+ const dot=(px,py,col,r=7)=>{AN.push([px,py]);x.fillStyle=col;x.beginPath();x.arc(px,py,r,0,7);x.fill();x.lineWidth=2.5;x.strokeStyle=C('--paper');x.stroke()};
+ const lab=(t,px,py,col,dx=10,dy=-12)=>LQ.push({t,px,py,col,dx,dy});
+ KEPT.forEach((k,i)=>{plot(v=>k.a*v*v+k.b*v+k.c,C('--ghost'),3,[9,7]);});
+ const {a:A,b:B,c:Cc}=P,h=A?-B/(2*A):0,k=A?Cc-B*B/(4*A):0;
+ if(A&&SH.ax){x.strokeStyle=C('--axis');x.lineWidth=3.5;x.setLineDash([14,8]);x.beginPath();x.moveTo(X(h),0);x.lineTo(X(h),H);x.stroke();x.setLineDash([]);lab('x = '+f(h),X(h),40,C('--axis'),8,0)}
+ plot(v=>A*v*v+B*v+Cc,C('--curve'),4.5);
+ if(SH.y){dot(X(0),Y(Cc),C('--teal'));lab('(0, '+f(Cc)+')',X(0),Y(Cc),C('--teal'),-10,20)}
+ if(SH.x&&A){const D=B*B-4*A*Cc;if(D>=-1e-9){const r=Math.sqrt(Math.max(0,D));[...new Set([(-B-r)/(2*A),(-B+r)/(2*A)].map(v=>Math.round(v*1e4)/1e4))].forEach(v=>{dot(X(v),Y(0),C('--xint'));lab('('+f(v)+', 0)',X(v),Y(0),C('--xint'),6,24)})}}
+ if(A&&SH.v){dot(X(h),Y(k),C('--curve'),8);lab('vertex ('+f(h)+', '+f(k)+')',X(h),Y(k),C('--curve'),12,A>0?26:-14)}
+ x.font='800 15px Nunito';const placed=[];
+ const hit=r=>r.x<2||r.y<2||r.x+r.w>W-2||r.y+r.h>H-2||placed.some(q=>r.x<q.x+q.w+4&&r.x+r.w+4>q.x&&r.y<q.y+q.h+3&&r.y+r.h+3>q.y)||AN.some(([ax,ay])=>ax>r.x-9&&ax<r.x+r.w+9&&ay>r.y-9&&ay<r.y+r.h+9);
+ LQ.forEach(l=>{const w=x.measureText(l.t).width+14,hh=24,pc=[l.dx>=0?l.dx+w/2:l.dx-w/2,l.dy-4];
+  const cands=[pc,[w/2+14,-18],[w/2+14,18],[-w/2-14,-18],[-w/2-14,18],[0,-30],[0,30],[0,-56],[0,56]];
+  let r=null;for(const[cx,cy]of cands){const t={x:l.px+cx-w/2,y:l.py+cy-hh/2,w,h:hh};if(!hit(t)){r=t;break}}
+  if(!r)r={x:Math.max(4,Math.min(W-w-4,l.px+pc[0]-w/2)),y:Math.max(4,Math.min(H-hh-4,l.py+pc[1]-hh/2)),w,h:hh};
+  placed.push(r);x.globalAlpha=.94;x.fillStyle=C('--paper');x.beginPath();x.roundRect(r.x,r.y,r.w,r.h,7);x.fill();x.globalAlpha=1;x.fillStyle=l.col;x.textAlign='center';x.fillText(l.t,r.x+r.w/2,r.y+17)});
+}
+new ResizeObserver(draw).observe($('cv'));
+update();
+}
+</script>
+</body>
+</html>
